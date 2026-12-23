@@ -2,9 +2,9 @@
   "manifest_version": "D-integrity",
   "repo": "thhsu01/PaPaTeam",
   "branch": "main",
-  "generated": "2026-11-14 18:49",
+  "generated": "2026-12-23 22:51",
   "generated_tz": "UTC+8",
-  "commit": "86f3c52e191f9010691c000ca5988a2fa89bf4fb",
+  "commit": "bbf4d523f0aa3f81ec4db275ca405d0e72c81ff4",
   "file_count": 82,
   "note": "本檔由 GitHub Action 自動產生，請勿手動編輯。sha 為 git blob SHA-1，不含 integrity.json 自身。",
   "files": [
@@ -255,8 +255,8 @@
     },
     {
       "path": "junjianyan.html",
-      "size": 28206,
-      "sha": "1c6bd50b09d74dd8b4ea8a278cc7d2660fd3dd57"
+      "size": 30085,
+      "sha": "fa35bce29eb8971eaef3c534192d6efd25c267b4"
     },
     {
       "path": "laojiujianshan.html",
@@ -380,8 +380,8 @@
     },
     {
       "path": "tools/regress/baseline.json",
-      "size": 947669,
-      "sha": "2d85a16587d6ae74f052ccc5f468ca133d448ff9"
+      "size": 948428,
+      "sha": "82d416c544bb3591c632cc4aa599302d90dc0019"
     },
     {
       "path": "tools/regress/check.js",
