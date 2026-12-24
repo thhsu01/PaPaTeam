@@ -442,6 +442,17 @@ window.PaPaDetail = (function () {
           '</div></div>';
       }
     },
+    // 路線插圖：assets/img/<頁名>.webp，和首頁卡片是同一張。圖是 AI 依文字畫的，沒有對照
+    // 實景，所以固定帶一行說明。頁名對不到圖（還沒畫的新頁）就整塊拿掉，不留破圖。
+    cover: {
+      cls: 'route-cover',
+      html: function () {
+        var name = document.title.replace(/ — 爬爬小隊$/, '');
+        return '<img src="assets/img/' + pageName() + '.webp" alt="' + name.replace(/"/g, '&quot;') + ' 手繪插圖" ' +
+          'width="1200" height="675" onerror="this.parentNode.remove()">' +
+          '<p>插圖為 AI 繪製，非實景</p>';
+      }
+    },
     // 只有紀錄頁有；候選頁的掃載點會被拿掉，免得留一個空框
     notice: {
       skip: function () { return !isRecord(); },

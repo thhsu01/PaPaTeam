@@ -195,6 +195,7 @@ id、順序、導覽文字三者都是規格的一部分，不可自由發揮。
   <main id="main-content" class="pt-14">
     <section id="overview">
       <h1>…</h1>
+      <div data-widget="cover"></div>         <!-- 路線插圖，放在標題與簡介之後 -->
       <div data-widget="notice"></div>        <!-- 紀錄頁：行程日過後顯示「此行程已完成」 -->
       …統計列裡的天氣格：<div data-widget="weather"></div>…
     </section>
@@ -223,10 +224,11 @@ id、順序、導覽文字三者都是規格的一部分，不可自由發揮。
 
 #### 共用區塊由 `detail.js` 產生
 
-導覽列、已完成提示、天氣卡、航點卡、海拔圖容器、時間軸容器六個區塊，頁面只放掃載點：
+導覽列、路線插圖、已完成提示、天氣卡、航點卡、海拔圖容器、時間軸容器七個區塊，頁面只放掃載點：
 
 ```html
 <nav data-widget="nav"></nav>
+<div data-widget="cover"></div>
 <div data-widget="notice"></div>
 <div data-widget="weather"></div>
 <div data-widget="wp-card"></div>
@@ -237,6 +239,10 @@ id、順序、導覽文字三者都是規格的一部分，不可自由發揮。
 `detail.js` 的 `WIDGETS` 表在 DOMContentLoaded 填入正規 markup。2026-09 之前這六個區塊
 當時 22 頁各自手寫，量下來分別有 5／3／7／9／3／1 種寫法，而 `spec_sweep.py` 用十來條規則
 在防它們漂移——檢查器在做模組該做的事。現在寫法只有一份，規則剩「掃載點在、手寫的不在」。
+
+**路線插圖（`cover`）**：顯示 `assets/img/<頁名>.webp`（1200×675，和首頁卡片同一張），放在
+`overview` 的標題與簡介之後，寬螢幕裁成 2:1。圖是 AI 繪製、沒有對照實景，區塊固定帶一行說明。
+有圖就一定要掛掃載點（`spec_sweep` 會擋）；還沒畫圖的新頁可以先掛著，載不到圖時整塊消失。
 
 兩條規則：
 
@@ -785,8 +791,8 @@ canvas 不解析 CSS 變數。必須先取出實際值再傳給 Leaflet / Chart.
 規格面（照上方「詳情頁正規規格」逐項對）：
 
 - [ ] 五個段落 id 為 `overview` / `map-section` / `elevation` / `spots` / `timeline`，順序正確
-- [ ] 六個共用區塊放的是掃載點（`nav`、`wp-card`、`chart`、`timeline` 必要；有 `weather`
-      設定就要 `weather`；紀錄頁要 `notice`），沒有把導覽鍵、航點卡欄位、canvas 手寫回來
+- [ ] 七個共用區塊放的是掃載點（`nav`、`wp-card`、`chart`、`timeline` 必要；有 `weather`
+      設定就要 `weather`；紀錄頁要 `notice`；有 `assets/img/<頁名>.webp` 就要 `cover`），沒有把導覽鍵、航點卡欄位、canvas 手寫回來
 - [ ] 沒有多開段落
 - [ ] `<footer>` 在 `<main>` 外面
 - [ ] `<main>` 讓出導覽列高度：正規頁一系是 `pt-14`，家族 A 出身的 6 頁是 `pt-24`

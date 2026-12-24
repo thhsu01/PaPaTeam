@@ -42,6 +42,15 @@ body {
   height: 100% !important;
 }
 
+/* ── 路線插圖 ──────────────────────────────────────── */
+
+/* 手機保留原圖 16:9；寬螢幕裁成 2:1（上下各少約 5%），讓標題留在第一屏。 */
+.route-cover { margin-bottom: 1.5rem; }
+.route-cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; border: 1px solid #e7e5e4; }
+@media (min-width: 768px) { .route-cover img { aspect-ratio: 2 / 1; } }
+/* 小字用 stone-600：它疊在各頁的漸層底上（見 READABILITY_AUDIT.md） */
+.route-cover p { margin-top: 0.4rem; font-size: 0.75rem; color: #57534e; text-align: right; }
+
 /* ── 地圖 ────────────────────────────────────────────── */
 
 /* 兩套模板原本用 #map 與 #realMap 指涉同一個 Leaflet 容器，已統一為 #map。
