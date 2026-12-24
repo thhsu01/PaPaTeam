@@ -111,7 +111,32 @@ PaPaTeam/
 │   │   ├── shanying.webp        # 卡片圖：鶯歌石
 │   │   ├── bishan.webp          # 卡片圖：龍船岩
 │   │   ├── qixingshan.webp      # 卡片圖：七星山
-│   │   └── mochashan.webp       # 卡片圖：抹茶山
+│   │   ├── mochashan.webp       # 卡片圖：抹茶山
+│   │   ├── xinshan.webp         # 卡片圖：新山與夢湖
+│   │   ├── leitingfeng.webp     # 卡片圖：黃金一稜
+│   │   ├── yuanshan.webp        # 卡片圖：鳶山彩壁
+│   │   ├── datunshan.webp       # 卡片圖：大屯三峰
+│   │   ├── shiqiulinling.webp   # 卡片圖：獅球嶺砲台
+│   │   ├── datongshan.webp      # 卡片圖：大棟山
+│   │   ├── nanshijiao.webp      # 卡片圖：圓通寺一線天
+│   │   ├── dinghu.webp          # 卡片圖：草山觀瀑吊橋
+│   │   ├── laojiujianshan.webp  # 卡片圖：鷹石尖
+│   │   ├── meihuashan.webp      # 卡片圖：大石展望點
+│   │   ├── huoyianshan.webp     # 卡片圖：火炎山
+│   │   ├── daluntouweishan.webp # 卡片圖：樹之亭
+│   │   ├── eweishan.webp        # 卡片圖：水田鞦韆
+│   │   ├── daqitou.webp         # 卡片圖：坪頂古圳
+│   │   ├── zhongzhengshan.webp  # 卡片圖：中正山觀景台
+│   │   ├── henglingguidao.webp  # 卡片圖：紗帽山
+│   │   ├── liyushan.webp        # 卡片圖：鯉魚山小人國模型
+│   │   ├── caolingguidao.webp   # 卡片圖：草嶺芒花
+│   │   ├── bailusishan.webp     # 卡片圖：大湖公園拱橋
+│   │   ├── wenjianshan.webp     # 卡片圖：文間山望摩天輪
+│   │   ├── jiantanshan.webp     # 卡片圖：老地方觀機平台
+│   │   ├── nangangshan.webp     # 卡片圖：九五峰巨石
+│   │   ├── baoshanxi.webp       # 卡片圖：豹山溪
+│   │   ├── hushan.webp          # 卡片圖：虎山峰望台北 101
+│   │   └── xiangshan.webp       # 卡片圖：象山一線天
 │   └── tracks/                  # 已完成行程的實走 GPS 軌跡（簡化後的座標陣列）
 │       ├── qixingshan-2026-11-08.js
 │       ├── datongshan-2026-10-11.js
@@ -134,8 +159,6 @@ PaPaTeam/
 │       └── hushan-2024-04-20.js
 │
 ├── tools/
-│   ├── card_art.js              # 首頁手繪圖的畫法
-│   ├── build_card_art.js        # 產生首頁手繪圖
 │   ├── build_footprint.py       # 產生足跡地圖資料（走完新行程要跑）
 │   ├── papa_common.py           # Python 工具共用：根目錄、切航點物件
 │   ├── papa_gpx.py              # GPX 幾何共用：讀檔、距離、DP 簡化、爬升中位數

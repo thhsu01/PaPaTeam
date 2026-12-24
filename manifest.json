@@ -191,7 +191,7 @@
   "assets": [
     {
       "path": "assets/img/hero-wide.webp",
-      "purpose": "首頁主圖（寬版，墨線反白：小隊背影與台北盆地群山）",
+      "purpose": "首頁主圖（寬版，墨線反白：小隊背影與台北盆地群山）。首頁主圖與卡片圖皆為 Gemini 依地標文字描述產生的墨線插畫，未對照實景（2026-12-24 維護者裁定）",
       "short": "首頁主圖（寬版）"
     },
     {
@@ -230,14 +230,129 @@
       "short": "卡片圖：抹茶山"
     },
     {
-      "path": "tools/card_art.js",
-      "purpose": "首頁手繪圖片的畫法（墨線手札風格，2026-12-24 維護者裁定）：共用筆觸與每張卡片一個場景。依一般認知畫的示意圖，未對照實景",
-      "short": "首頁手繪圖的畫法"
+      "path": "assets/img/xinshan.webp",
+      "purpose": "首頁卡片手繪圖：新山與夢湖",
+      "short": "卡片圖：新山與夢湖"
     },
     {
-      "path": "tools/build_card_art.js",
-      "purpose": "執行 card_art.js 產生 assets/img/ 的圖片",
-      "short": "產生首頁手繪圖"
+      "path": "assets/img/leitingfeng.webp",
+      "purpose": "首頁卡片手繪圖：黃金一稜",
+      "short": "卡片圖：黃金一稜"
+    },
+    {
+      "path": "assets/img/yuanshan.webp",
+      "purpose": "首頁卡片手繪圖：鳶山彩壁",
+      "short": "卡片圖：鳶山彩壁"
+    },
+    {
+      "path": "assets/img/datunshan.webp",
+      "purpose": "首頁卡片手繪圖：大屯三峰",
+      "short": "卡片圖：大屯三峰"
+    },
+    {
+      "path": "assets/img/shiqiulinling.webp",
+      "purpose": "首頁卡片手繪圖：獅球嶺砲台",
+      "short": "卡片圖：獅球嶺砲台"
+    },
+    {
+      "path": "assets/img/datongshan.webp",
+      "purpose": "首頁卡片手繪圖：大棟山",
+      "short": "卡片圖：大棟山"
+    },
+    {
+      "path": "assets/img/nanshijiao.webp",
+      "purpose": "首頁卡片手繪圖：圓通寺一線天",
+      "short": "卡片圖：圓通寺一線天"
+    },
+    {
+      "path": "assets/img/dinghu.webp",
+      "purpose": "首頁卡片手繪圖：草山觀瀑吊橋",
+      "short": "卡片圖：草山觀瀑吊橋"
+    },
+    {
+      "path": "assets/img/laojiujianshan.webp",
+      "purpose": "首頁卡片手繪圖：鷹石尖",
+      "short": "卡片圖：鷹石尖"
+    },
+    {
+      "path": "assets/img/meihuashan.webp",
+      "purpose": "首頁卡片手繪圖：大石展望點",
+      "short": "卡片圖：大石展望點"
+    },
+    {
+      "path": "assets/img/huoyianshan.webp",
+      "purpose": "首頁卡片手繪圖：火炎山",
+      "short": "卡片圖：火炎山"
+    },
+    {
+      "path": "assets/img/daluntouweishan.webp",
+      "purpose": "首頁卡片手繪圖：樹之亭",
+      "short": "卡片圖：樹之亭"
+    },
+    {
+      "path": "assets/img/eweishan.webp",
+      "purpose": "首頁卡片手繪圖：水田鞦韆",
+      "short": "卡片圖：水田鞦韆"
+    },
+    {
+      "path": "assets/img/daqitou.webp",
+      "purpose": "首頁卡片手繪圖：坪頂古圳",
+      "short": "卡片圖：坪頂古圳"
+    },
+    {
+      "path": "assets/img/zhongzhengshan.webp",
+      "purpose": "首頁卡片手繪圖：中正山觀景台",
+      "short": "卡片圖：中正山觀景台"
+    },
+    {
+      "path": "assets/img/henglingguidao.webp",
+      "purpose": "首頁卡片手繪圖：紗帽山",
+      "short": "卡片圖：紗帽山"
+    },
+    {
+      "path": "assets/img/liyushan.webp",
+      "purpose": "首頁卡片手繪圖：鯉魚山小人國模型",
+      "short": "卡片圖：鯉魚山小人國模型"
+    },
+    {
+      "path": "assets/img/caolingguidao.webp",
+      "purpose": "首頁卡片手繪圖：草嶺芒花",
+      "short": "卡片圖：草嶺芒花"
+    },
+    {
+      "path": "assets/img/bailusishan.webp",
+      "purpose": "首頁卡片手繪圖：大湖公園拱橋",
+      "short": "卡片圖：大湖公園拱橋"
+    },
+    {
+      "path": "assets/img/wenjianshan.webp",
+      "purpose": "首頁卡片手繪圖：文間山望摩天輪",
+      "short": "卡片圖：文間山望摩天輪"
+    },
+    {
+      "path": "assets/img/jiantanshan.webp",
+      "purpose": "首頁卡片手繪圖：老地方觀機平台",
+      "short": "卡片圖：老地方觀機平台"
+    },
+    {
+      "path": "assets/img/nangangshan.webp",
+      "purpose": "首頁卡片手繪圖：九五峰巨石",
+      "short": "卡片圖：九五峰巨石"
+    },
+    {
+      "path": "assets/img/baoshanxi.webp",
+      "purpose": "首頁卡片手繪圖：豹山溪",
+      "short": "卡片圖：豹山溪"
+    },
+    {
+      "path": "assets/img/hushan.webp",
+      "purpose": "首頁卡片手繪圖：虎山峰望台北 101",
+      "short": "卡片圖：虎山峰望台北 101"
+    },
+    {
+      "path": "assets/img/xiangshan.webp",
+      "purpose": "首頁卡片手繪圖：象山一線天",
+      "short": "卡片圖：象山一線天"
     },
     {
       "path": "assets/footprint-data.js",
