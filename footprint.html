@@ -58,6 +58,7 @@
     <ul class="flex flex-wrap gap-x-6 gap-y-1 mt-3 text-sm text-stone-700">
       <li>旗子：登上的山頭（點一下看日期與紀錄）</li>
       <li>★ 台灣小百岳</li>
+      <li>空心旗：沒有實走軌跡，位置取自公開資料</li>
       <li>線：實走 GPS 軌跡，顏色代表年份</li>
       <li>○ 沒有登頂的路線</li>
     </ul>
@@ -87,7 +88,7 @@
     var slash = function (d) { return d.replace(/-/g, '/'); };
     var yearOf = function (d) { return d.slice(0, 4); };
     var years = DATA.routes.map(function (r) { return yearOf(r.date); })
-      .concat(DATA.untracked.filter(function (u) { return u.flag; }).map(function (u) { return yearOf(u.date); }))
+      .concat(DATA.untracked.map(function (u) { return yearOf(u.date); }))
       .filter(function (y, i, a) { return a.indexOf(y) === i; }).sort();
     var colorOf = function (y) { return PALETTE[years.indexOf(y) % PALETTE.length]; };
     var shown = {};
@@ -101,7 +102,7 @@
     var list = document.getElementById('fp-untracked-list');
     DATA.untracked.forEach(function (u) {
       var li = document.createElement('li');
-      li.textContent = slash(u.date) + '　' + u.title + (u.flag ? '（地圖上的空心旗）' : '（位置待確認，尚未插旗）');
+      li.textContent = slash(u.date) + '　' + u.title + (u.flag ? '（旗子：' + u.flag + '）' : '（尚未插旗）');
       list.appendChild(li);
     });
     document.getElementById('fp-untracked').hidden = !DATA.untracked.length;
@@ -185,10 +186,15 @@
       });
       visits.forEach(function (r) {
         var d = document.createElement('div');
-        var a = document.createElement('a');
-        a.href = r.page + '.html';
-        a.textContent = slash(r.date) + '　' + r.title;
-        d.appendChild(a);
+        var text = slash(r.date) + '　' + r.title;
+        if (r.noTrack) {
+          d.textContent = text + '（無軌跡）';
+        } else {
+          var a = document.createElement('a');
+          a.href = r.page + '.html';
+          a.textContent = text;
+          d.appendChild(a);
+        }
         box.appendChild(d);
       });
       return box;
@@ -235,24 +241,27 @@
 
     /* 山頭：去過多次的，取目前有打開的年份裡最近的一次上色 */
     var peaks = DATA.peaks.map(function (p) {
-      var visits = p.visits.map(function (v) { return { date: v.date, page: v.page, title: routeOf[v.page].title }; });
+      var visits = p.visits.map(function (v) {
+        return v.noTrack ? v : { date: v.date, page: v.page, title: routeOf[v.page].title };
+      });
       var name = p.name + (visits.length > 1 ? ' ×' + visits.length : '');
       var info = ['海拔 ' + p.ele.toLocaleString('en-US') + ' m'];
       if (p.xbaiyue) info.push('⭐ 台灣小百岳' + (p.xbaiyue === true ? '' : ' #' + p.xbaiyue));
+      var card = function () {
+        var box = popup(p.name, info, visits);
+        if (p.source) {
+          var a = document.createElement('a');
+          a.href = p.source;
+          a.textContent = '位置出處：OpenStreetMap';
+          box.appendChild(a);
+        }
+        return box;
+      };
       var marker = L.marker([p.lat, p.lng], { title: p.name, alt: p.name })
-        .bindPopup(function () { return popup(p.name, info, visits); })
+        .bindPopup(card)
         .bindTooltip(name, { permanent: true, direction: 'right', className: 'fp-label' + (p.xbaiyue ? ' fp-xb' : '') });
       labels.push({ marker: marker, priority: (p.xbaiyue ? 10000 : 2) + p.ele });
-      return { marker: marker, visits: visits, xbaiyue: !!p.xbaiyue, hollow: false };
-    });
-
-    DATA.untracked.forEach(function (u) {
-      if (!u.flag) return;
-      var marker = L.marker([u.flag.lat, u.flag.lng], { title: u.flag.name, alt: u.flag.name })
-        .bindPopup(function () { return popup(u.flag.name, [slash(u.date) + '　' + u.title, '沒有實走軌跡，位置取自公開資料'], []); })
-        .bindTooltip(u.flag.name, { permanent: true, direction: 'right', className: 'fp-label' });
-      labels.push({ marker: marker, priority: 0 });
-      peaks.push({ marker: marker, visits: [{ date: u.date }], xbaiyue: false, hollow: true });
+      return { marker: marker, visits: visits, xbaiyue: !!p.xbaiyue, hollow: !!p.hollow };
     });
 
     /* 標籤太擠時，重要的（小百岳、較高的）先顯示，其餘放大後才出現 */
@@ -308,8 +317,7 @@
     });
 
     var everything = DATA.peaks.map(function (p) { return [p.lat, p.lng]; })
-      .concat(DATA.routes.filter(function (r) { return r.mark; }).map(function (r) { return [r.mark.lat, r.mark.lng]; }))
-      .concat(DATA.untracked.filter(function (u) { return u.flag; }).map(function (u) { return [u.flag.lat, u.flag.lng]; }));
+      .concat(DATA.routes.filter(function (r) { return r.mark; }).map(function (r) { return [r.mark.lat, r.mark.lng]; }));
     document.getElementById('fp-view-taipei').addEventListener('click', function () { map.fitBounds(TAIPEI); });
     document.getElementById('fp-view-all').addEventListener('click', function () { map.fitBounds(everything, { padding: [30, 30] }); });
 

@@ -22,12 +22,12 @@ window.PaPaFootprint = {
   {"page": "qixingshan", "date": "2026-11-08", "title": "七星山主東峰 冷水坑O型", "track": "qixingshan-2026-11-08"}
  ],
  peaks: [
-  {"name": "虎山峰", "lat": 25.03122, "lng": 121.58371, "ele": 142, "xbaiyue": null, "visits": [{"date": "2024-04-20", "page": "hushan"}]},
+  {"name": "虎山峰", "lat": 25.03122, "lng": 121.58371, "ele": 142, "xbaiyue": null, "visits": [{"date": "2024-04-20", "page": "hushan"}, {"date": "2024-05-26", "title": "豹山溪 + 虎山步道", "noTrack": true}]},
   {"name": "虎山 120 高地", "lat": 25.033105, "lng": 121.582621, "ele": 120, "xbaiyue": null, "visits": [{"date": "2024-04-20", "page": "hushan"}]},
   {"name": "南港山", "lat": 25.0267, "lng": 121.58666, "ele": 375, "xbaiyue": 13, "visits": [{"date": "2024-06-30", "page": "nangangshan"}]},
   {"name": "九五峰", "lat": 25.026293, "lng": 121.586488, "ele": 376, "xbaiyue": null, "visits": [{"date": "2024-06-30", "page": "nangangshan"}]},
   {"name": "南港山南峰", "lat": 25.023064, "lng": 121.585085, "ele": 370, "xbaiyue": null, "visits": [{"date": "2024-06-30", "page": "nangangshan"}]},
-  {"name": "象山", "lat": 25.02649, "lng": 121.57551, "ele": 183, "xbaiyue": null, "visits": [{"date": "2024-06-30", "page": "nangangshan"}]},
+  {"name": "象山", "lat": 25.02649, "lng": 121.57551, "ele": 183, "xbaiyue": null, "visits": [{"date": "2024-03-16", "title": "象山親山步道", "noTrack": true}, {"date": "2024-06-30", "page": "nangangshan"}]},
   {"name": "金面山剪刀石", "lat": 25.093197, "lng": 121.571691, "ele": 258, "xbaiyue": null, "visits": [{"date": "2024-10-06", "page": "jinmianshan"}]},
   {"name": "紗帽山", "lat": 25.148498, "lng": 121.543277, "ele": 643, "xbaiyue": null, "visits": [{"date": "2025-03-23", "page": "henglingguidao"}]},
   {"name": "中正山", "lat": 25.15825, "lng": 121.516017, "ele": 646, "xbaiyue": null, "visits": [{"date": "2025-04-27", "page": "zhongzhengshan"}]},
@@ -64,13 +64,16 @@ window.PaPaFootprint = {
   {"name": "秋壇山", "lat": 24.996281, "lng": 121.388358, "ele": 359, "xbaiyue": null, "visits": [{"date": "2026-10-11", "page": "datongshan"}]},
   {"name": "大棟山", "lat": 24.995801, "lng": 121.384249, "ele": 405, "xbaiyue": 15, "visits": [{"date": "2026-10-11", "page": "datongshan"}]},
   {"name": "七星山主峰", "lat": 25.170706, "lng": 121.553457, "ele": 1120, "xbaiyue": 2, "visits": [{"date": "2026-11-08", "page": "qixingshan"}]},
-  {"name": "七星山東峰", "lat": 25.169493, "lng": 121.555545, "ele": 1107, "xbaiyue": 2, "visits": [{"date": "2026-11-08", "page": "qixingshan"}]}
+  {"name": "七星山東峰", "lat": 25.169493, "lng": 121.555545, "ele": 1107, "xbaiyue": 2, "visits": [{"date": "2026-11-08", "page": "qixingshan"}]},
+  {"name": "文間山", "lat": 25.09238, "lng": 121.552254, "ele": 183, "xbaiyue": null, "hollow": true, "source": "https://www.openstreetmap.org/node/2338392045", "visits": [{"date": "2024-08-31", "title": "文間山步道", "noTrack": true}]},
+  {"name": "白鷺鷥山", "lat": 25.078425, "lng": 121.604093, "ele": 142, "xbaiyue": null, "hollow": true, "source": "https://www.openstreetmap.org/node/773904702", "visits": [{"date": "2024-10-27", "title": "白鷺鷥山親山步道", "noTrack": true}]},
+  {"name": "鯉魚山", "lat": 25.095205, "lng": 121.59258, "ele": 222, "xbaiyue": null, "hollow": true, "source": "https://www.openstreetmap.org/node/4597349085", "visits": [{"date": "2025-01-01", "title": "鯉魚山親山步道", "noTrack": true}]}
  ],
  untracked: [
-  {"date": "2024-03-16", "title": "象山親山步道", "flag": null},
-  {"date": "2024-05-26", "title": "豹山溪 + 虎山步道", "flag": null},
-  {"date": "2024-08-31", "title": "文間山步道", "flag": null},
-  {"date": "2024-10-27", "title": "白鷺鷥山親山步道", "flag": null},
-  {"date": "2025-01-01", "title": "鯉魚山親山步道", "flag": null}
+  {"date": "2024-03-16", "title": "象山親山步道", "flag": "象山"},
+  {"date": "2024-05-26", "title": "豹山溪 + 虎山步道", "flag": "虎山峰"},
+  {"date": "2024-08-31", "title": "文間山步道", "flag": "文間山"},
+  {"date": "2024-10-27", "title": "白鷺鷥山親山步道", "flag": "白鷺鷥山"},
+  {"date": "2025-01-01", "title": "鯉魚山親山步道", "flag": "鯉魚山"}
  ]
 };

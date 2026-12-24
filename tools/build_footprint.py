@@ -52,9 +52,20 @@ RENAME = {
     '汐止鷹石尖': '鷹石尖', '火炎山三角點': '火炎山', '外南勢角山（國旗嶺）': '國旗嶺',
     '梅花山 (主峰)': '梅花山', '彰埔坑山（樟普坑山）': '彰埔坑山',
 }
-# 沒有軌跡與詳情頁的行程（首頁 url 為 "#"）：公開座標經維護者確認後才填，填了才插空心旗。
-# 首頁卡片標題 → {"name": 旗子上的名字, "lat": …, "lng": …, "source": 出處網址}
-UNTRACKED_FLAGS = {}
+# 沒有軌跡與詳情頁的行程（首頁 url 為 "#"）：位置經維護者確認後才填（2026-12-24 確認下列五筆）。
+# 首頁卡片標題 → 旗子。name 已是上面某座山頭的，只把這趟日期併到那支旗子；
+# 否則要給 lat／lng／ele／source，插一支空心旗。海拔取出處數值四捨五入。
+OSM = 'https://www.openstreetmap.org/node/'
+UNTRACKED_FLAGS = {
+    '象山親山步道': {'name': '象山'},
+    '豹山溪 + 虎山步道': {'name': '虎山峰'},
+    '文間山步道': {'name': '文間山', 'lat': 25.092380, 'lng': 121.552254, 'ele': 183,
+              'source': OSM + '2338392045'},
+    '白鷺鷥山親山步道': {'name': '白鷺鷥山', 'lat': 25.078425, 'lng': 121.604093, 'ele': 142,
+                  'source': OSM + '773904702'},
+    '鯉魚山親山步道': {'name': '鯉魚山', 'lat': 25.095205, 'lng': 121.592580, 'ele': 222,
+                'source': OSM + '4597349085'},
+}
 
 
 def _field(obj, key):
@@ -114,8 +125,24 @@ def build():
             if xb:
                 peak['xbaiyue'] = int(xb) if xb.isdigit() else True
             peak['visits'].append({'date': date, 'page': page})
-    untracked = [{'date': c['date'], 'title': c['title'], 'flag': UNTRACKED_FLAGS.get(c['title'])}
-                 for c in sorted(cards, key=lambda c: c['date']) if c['url'] == '#']
+    untracked = []
+    for c in sorted(cards, key=lambda c: c['date']):
+        if c['url'] != '#':
+            continue
+        flag = UNTRACKED_FLAGS.get(c['title'])
+        untracked.append({'date': c['date'], 'title': c['title'], 'flag': flag['name'] if flag else None})
+        if not flag:
+            continue
+        peak = peaks.get(flag['name'])
+        if not peak:
+            if 'lat' not in flag:
+                errors.append('UNTRACKED_FLAGS「%s」指到不存在的山頭又沒給座標' % c['title'])
+                continue
+            peak = peaks[flag['name']] = {'name': flag['name'], 'lat': flag['lat'], 'lng': flag['lng'],
+                                          'ele': flag['ele'], 'xbaiyue': None, 'hollow': True,
+                                          'source': flag['source'], 'visits': []}
+        peak['visits'].append({'date': c['date'], 'title': c['title'], 'noTrack': True})
+        peak['visits'].sort(key=lambda v: v['date'])
     unknown = set(UNTRACKED_FLAGS) - {u['title'] for u in untracked}
     if unknown:
         errors.append('UNTRACKED_FLAGS 有首頁找不到的行程：%s' % '、'.join(sorted(unknown)))
