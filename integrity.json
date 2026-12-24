@@ -2,10 +2,10 @@
   "manifest_version": "D-integrity",
   "repo": "thhsu01/PaPaTeam",
   "branch": "main",
-  "generated": "2026-12-24 09:11",
+  "generated": "2026-12-24 10:21",
   "generated_tz": "UTC+8",
-  "commit": "e7535bcec453ec288d56b1ac311a3c7d3ac5b5cb",
-  "file_count": 82,
+  "commit": "cb8d05246b5e29da15d6240f971e6e29877c8d3f",
+  "file_count": 86,
   "note": "本檔由 GitHub Action 自動產生，請勿手動編輯。sha 為 git blob SHA-1，不含 integrity.json 自身。",
   "files": [
     {
@@ -30,13 +30,13 @@
     },
     {
       "path": "ARCHITECTURE.md",
-      "size": 48788,
-      "sha": "a19b1f991b2d1ae54e98322f8cdd0be6cd9a14a4"
+      "size": 49147,
+      "sha": "006b466707b6d0fa2dfc75d35d016fd44083bf77"
     },
     {
       "path": "CONTEXT.md",
-      "size": 10306,
-      "sha": "680fe6523ff3c6fa6fd5b0786df23ededc2a26fc"
+      "size": 10704,
+      "sha": "5e230c1fa32654053e74014ad4f36fa1878b81f1"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -50,8 +50,8 @@
     },
     {
       "path": "README.md",
-      "size": 13811,
-      "sha": "94c03ef205eb594f242f1e4c2ef5586331eda789"
+      "size": 14175,
+      "sha": "80cd4c2aed1014c5f41836ebd2c4c30c82f358a9"
     },
     {
       "path": "SNIPPETS.md",
@@ -67,6 +67,16 @@
       "path": "assets/detail.js",
       "size": 41945,
       "sha": "960f830cd638eb64d0e7766c0c104c97285839ae"
+    },
+    {
+      "path": "assets/footprint-borders.js",
+      "size": 69920,
+      "sha": "221ef129ad1ac0154733396f45d55bc1ef456c12"
+    },
+    {
+      "path": "assets/footprint-data.js",
+      "size": 10642,
+      "sha": "7b95d7f38f1d4ffc9988724d32edf49969920a58"
     },
     {
       "path": "assets/site.css",
@@ -210,8 +220,8 @@
     },
     {
       "path": "docs/PLANNING_RULES.md",
-      "size": 8988,
-      "sha": "3525b9b5654b3fc9ed7a32a5fdd2a596701c2b9a"
+      "size": 9356,
+      "sha": "426187e5be015c1ba108f3cddc99262c163157da"
     },
     {
       "path": "docs/adr/0001-chartjs-behind-the-seam.md",
@@ -222,6 +232,11 @@
       "path": "eweishan.html",
       "size": 25208,
       "sha": "006a297b12fdea4681e4eb2f40a3c5402f9d1e04"
+    },
+    {
+      "path": "footprint.html",
+      "size": 16576,
+      "sha": "e1432a60a52e019c5e9623516e9fafcc51dc8e10"
     },
     {
       "path": "henglingguidao.html",
@@ -240,8 +255,8 @@
     },
     {
       "path": "index.html",
-      "size": 28286,
-      "sha": "c1e06d81ee82ab722afc9011b53ce90e81e22c74"
+      "size": 28499,
+      "sha": "7508b4215145022ad3953fc4fd4cc6be9d4dede6"
     },
     {
       "path": "jiantanshan.html",
@@ -270,8 +285,8 @@
     },
     {
       "path": "manifest.json",
-      "size": 42722,
-      "sha": "7523264bc880bdefcefc21fcbfa8742cb9622c12"
+      "size": 44161,
+      "sha": "fadf41a5850e4bab59582d63a434aeb0fe72a252"
     },
     {
       "path": "meihuashan.html",
@@ -315,8 +330,13 @@
     },
     {
       "path": "skills/papateam-trip-complete/SKILL.md",
-      "size": 5454,
-      "sha": "60cc599af8c4604de6d201c71ecb9bb68d6bc922"
+      "size": 5617,
+      "sha": "dec11230a48b3632c65750cc5f820381552baf64"
+    },
+    {
+      "path": "tools/build_footprint.py",
+      "size": 8664,
+      "sha": "0b28075ca5eb1dbacefa0208ed02b726e1993658"
     },
     {
       "path": "tools/bump_assets.py",
@@ -340,13 +360,13 @@
     },
     {
       "path": "tools/contrast/tw.css",
-      "size": 40328,
-      "sha": "010e15db03412c40615d613c7efea5fa0129d13a"
+      "size": 40759,
+      "sha": "9d32e12fadb0dc38d02cd8c26563afb94670d30d"
     },
     {
       "path": "tools/fact_check.py",
-      "size": 12352,
-      "sha": "563798ec085c796f15e12090f4a0b53ff6f258ee"
+      "size": 12394,
+      "sha": "53f550c82df5470ede07cdfdc282de2843fbe802"
     },
     {
       "path": "tools/gpx_cluster.py",
@@ -355,13 +375,13 @@
     },
     {
       "path": "tools/manifest_tree.py",
-      "size": 7936,
-      "sha": "e85e847728a1feadbe16bb3b2f076666b8f421dd"
+      "size": 7959,
+      "sha": "a39b507a58a4f95ef97aaa78b22a6172ca841a81"
     },
     {
       "path": "tools/papa_common.py",
-      "size": 2222,
-      "sha": "9850f921e4102412ed7f91c753721108e82097ee"
+      "size": 2393,
+      "sha": "e561dee0d514cb5094f0550fe097ea5ff7f27712"
     },
     {
       "path": "tools/papa_gpx.py",
@@ -375,8 +395,8 @@
     },
     {
       "path": "tools/redteam.py",
-      "size": 12056,
-      "sha": "9972b36dfeb1c288e90e77b4533dbdedc9e8f0e8"
+      "size": 12851,
+      "sha": "f7c780ddfe517fae6e10f07c1f345616272095e3"
     },
     {
       "path": "tools/regress/baseline.json",
@@ -385,8 +405,8 @@
     },
     {
       "path": "tools/regress/check.js",
-      "size": 9768,
-      "sha": "4b46f2577965466fcaa26131844f5d7e9835c84c"
+      "size": 9841,
+      "sha": "8199ef5593fcc4ffd888ee6df52f5f5573a33400"
     },
     {
       "path": "tools/regress/record.js",
@@ -395,13 +415,13 @@
     },
     {
       "path": "tools/spec_sweep.py",
-      "size": 51016,
-      "sha": "bff61811cf3ac25aa5a20c9d620954ed9cddba83"
+      "size": 52706,
+      "sha": "f9f89064f672fc2612c3afb446295591b256a075"
     },
     {
       "path": "tools/trip_from_gpx.py",
-      "size": 10792,
-      "sha": "90cf0697e691fb4b51d30ea445eaeba29f3e12a0"
+      "size": 10832,
+      "sha": "3820ce1d62b4c58186ac68d55f85fed477721ea4"
     },
     {
       "path": "xinshan.html",
