@@ -78,7 +78,7 @@ CASES = [
      'spec_sweep', '倉庫有 tools/spec_sweep.py'),
     ('read_first 標記', 'manifest.json', '"when": ["design"],\n      "why": "九輪對比度審計', '"why": "九輪對比度審計',
      'spec_sweep', '缺 when'),
-    ('manifest 日期', 'manifest.json', '"manifest_updated": "2026-11-14"', '"manifest_updated": "2020-01-01"',
+    ('manifest 日期', 'manifest.json', '"manifest_updated": "2026-12-24"', '"manifest_updated": "2020-01-01"',
      'spec_sweep', '早於最新的軌跡檔'),
     ('manifest status', 'manifest.json', '"title": "虎山親山步道",\n      "status": "completed"',
      '"title": "虎山親山步道",\n      "status": "candidate"',
@@ -135,6 +135,15 @@ CASES = [
      'fact_check', '手打的行程日'),
     ('軌跡檔存在', 'hushan.html', 'date: "2024-04-20"', 'date: "2024-04-21"',
      'fact_check', '找不到軌跡檔'),
+    # ── 足跡地圖 ────────────────────────────────────────────
+    ('足跡資料過期', 'hushan.html', 'lat: 25.031220', 'lat: 25.031221',
+     'spec_sweep', '跟頁面資料不一致'),
+    ('足跡漏了行程', 'tools/build_footprint.py', "'zhongzhengshan': ['中正山 (H'],", '',
+     'spec_sweep', 'zhongzhengshan 有軌跡但不在 PEAKS 或 NO_SUMMIT'),
+    ('足跡地圖入口', 'index.html', 'href="footprint.html" class="hover', 'href="x.html" class="hover',
+     'spec_sweep', 'index.html 沒有連到 footprint.html'),
+    ('足跡地圖載資料', 'footprint.html', 'src="assets/footprint-data.js"', 'src="assets/x.js"',
+     'spec_sweep', '沒有載入 assets/footprint-data.js'),
 ]
 
 

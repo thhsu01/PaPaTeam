@@ -6,6 +6,10 @@ import os
 import re
 
 
+# 不走詳情頁規格的頁面：首頁與足跡地圖。頁數統計、行程三態、時間軸基準都不算它們。
+NON_DETAIL = ('index.html', 'footprint.html')
+
+
 def chdir_root():
     """工具都以倉庫根目錄為工作目錄；PAPA_ROOT 可覆寫（CI 或從別處呼叫時）。"""
     os.chdir(os.environ.get('PAPA_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

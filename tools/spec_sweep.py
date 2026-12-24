@@ -4,19 +4,20 @@
 import re, glob, math, sys, os, functools, json
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from papa_common import chdir_root, schedule_objects, page_state   # 四支工具共用：根目錄、切航點物件、行程三態
+from papa_common import chdir_root, schedule_objects, page_state, NON_DETAIL   # 四支工具共用：根目錄、切航點物件、行程三態
 chdir_root()
 TRACKED_PAGES = {re.match(r'assets/tracks/(.+)-\d{4}-\d{2}-\d{2}\.js$', t).group(1)
                  for t in glob.glob('assets/tracks/*.js')}      # 有軌跡檔的頁名：page_state() 的第二個參數
 import bump_assets                       # 共用資產的版本號：同一個雜湊函式，不另抄一份
 import manifest_tree                     # manifest 條目與中文數字：README 檔案樹用的同一份
+import build_footprint                   # 足跡地圖資料：同一個產生器，不另抄一份
 ASSET_HASHES = {a: bump_assets.asset_hash(a) for a in bump_assets.ASSETS if os.path.exists(a)}
 
 
 @functools.lru_cache(maxsize=None)
 def site_counts():
     """文件裡會被拿來核對的現況數字，全站只算一次：詳情頁數、有軌跡的頁數、卡片式時間軸的頁數。"""
-    pages = tuple(f for f in sorted(glob.glob('*.html')) if f != 'index.html')
+    pages = tuple(f for f in sorted(glob.glob('*.html')) if f not in NON_DETAIL)
     n_card = sum(1 for f in pages if "layout: 'card'" in open(f, encoding='utf-8').read())
     return {'pages': pages, 'n': len(pages), 'n_tracks': len(glob.glob('assets/tracks/*.js')), 'n_card': n_card}
 
@@ -664,7 +665,7 @@ def check_manifest():
               for t in glob.glob('assets/tracks/*.js')}
     for e in entries:
         path = e['path']
-        if path.endswith('.html') and path != 'index.html':
+        if path.endswith('.html') and path not in NON_DETAIL:
             state, _ = page_state(path, tracks)
             if e.get('status') != state:
                 why = {'completed': '有軌跡檔', 'planned': '沒有軌跡檔、頁面 trip 有日期',
@@ -766,8 +767,38 @@ def check_shared():
     return p
 
 
+def check_footprint():
+    """足跡地圖（footprint.html）：資料要跟各頁一致、每趟有軌跡的行程都在上面、首頁連得過去。
+    資料由 tools/build_footprint.py 從頁面產生；走完新行程忘了跑，地圖就會靜靜少一趟。"""
+    p = []
+    if not os.path.exists('footprint.html'):
+        p.append('缺 footprint.html')
+    else:
+        s = open('footprint.html', encoding='utf-8').read()
+        if not re.search(r'<meta name="description" content="[^"]+"', s):
+            p.append('footprint.html 缺 <meta name="description">')
+        if 'src="assets/footprint-data.js"' not in s:
+            p.append('footprint.html 沒有載入 assets/footprint-data.js')
+        p += ['footprint.html 的 %s 版本號不是現在的內容——跑 python3 tools/bump_assets.py' % a
+              for a in bump_assets.stale(s, ASSET_HASHES)]
+    try:
+        want = build_footprint.render()
+    except ValueError as e:
+        p.append(str(e))
+    else:
+        out = build_footprint.OUT
+        if not os.path.exists(out) or open(out, encoding='utf-8').read() != want:
+            p.append('%s 跟頁面資料不一致——跑 python3 tools/build_footprint.py' % out)
+    if open('index.html', encoding='utf-8').read().count('href="footprint.html"') < 2:
+        p.append('index.html 沒有連到 footprint.html（桌面導覽列與手機選單都要有）')
+    return p
+
+
 def main():
     bad = 0
+    foot = check_footprint()
+    print('%-16s %s' % ('footprint', 'OK' if not foot else ' / '.join(foot)))
+    bad += bool(foot)
     shared = check_shared()
     print('%-16s %s' % ('assets/detail.js', 'OK' if not shared else ' / '.join(shared)))
     bad += bool(shared)
@@ -787,12 +818,12 @@ def main():
     print('%-16s %s' % ('index', 'OK' if not idx else ' / '.join(idx)))
     bad += bool(idx)
     for f in sorted(glob.glob('*.html')):
-        if f == 'index.html':
-            continue        # 首頁自成一套視覺系統，見 manifest.conventions.greyscale
+        if f in NON_DETAIL:
+            continue        # 首頁與足跡地圖另外查；首頁自成一套視覺系統，見 manifest.conventions.greyscale
         n, p = check(f)
         bad += bool(p)
         print('%-16s %2d點  %s' % (f[:-5], n, 'OK' if not p else ' / '.join(p)))
-    total = len(glob.glob('*.html')) - 1
+    total = len(site_counts()['pages'])
     print('\n%d 頁，有問題 %d 頁' % (total, bad))
     return 1 if bad else 0
 

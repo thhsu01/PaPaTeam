@@ -165,7 +165,7 @@ def main():
         open(js_path, 'w', encoding='utf-8').write(js)
         print('\n已寫 %s（%d 點）。記得：manifest.json 加條目（purpose 寫簡化點數與起算點）、'
               '頁面 trip 填 date/km/duration/gain/summit、index.html 搬到 completed 並標 NEW、'
-              'README 樹用 manifest_tree.py --write 重生。' % (js_path, len(simp)))
+              'README 樹用 manifest_tree.py --write 重生、build_footprint.py 加山頭後重跑。' % (js_path, len(simp)))
     else:
         print('\n（沒給 --write，軌跡檔沒寫；會寫到 %s，%d 點）' % (js_path, len(simp)))
     if a.json:

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="爬爬小隊足跡地圖：走過的山頭插旗，實走 GPS 軌跡依年份上色，可點旗子看日期與行程紀錄。">
+  <title>足跡地圖 — 爬爬小隊</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    body { font-family: 'Noto Sans TC', sans-serif; background: #f6f4ee; }
+    #footprint-map { height: calc(100vh - 13rem); height: calc(100dvh - 13rem); min-height: 420px; background: #e2e8d4; }
+    .fp-btn { min-height: 44px; }
+    .fp-btn[aria-pressed="false"] { opacity: .55; text-decoration: line-through; }
+    .fp-swatch { display: inline-block; width: 1.5rem; height: .3rem; border-radius: 2px; }
+    .fp-flag { background: none; border: none; }
+    .fp-flag svg { display: block; overflow: visible; }
+    .leaflet-tooltip.fp-label { background: rgba(255,255,255,.9); border: none; box-shadow: none; padding: 0 4px; color: #1c2a22; font-weight: 500; }
+    .leaflet-tooltip.fp-label::before { display: none; }
+    .leaflet-tooltip.fp-label.fp-xb { font-weight: 900; }
+    .fp-popup a { color: #065f46; text-decoration: underline; }
+  </style>
+  <link rel="stylesheet" href="assets/site.css?v=498319ba">
+  <script src="assets/site.js?v=01982b47"></script>
+</head>
+<body class="text-stone-900 antialiased">
+  <a href="#main-content" class="skip-link">跳至主要內容</a>
+
+  <nav class="bg-white border-b border-stone-200" aria-label="網站導覽">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center space-x-3" aria-label="回爬爬小隊首頁">
+        <span class="w-10 h-10 bg-emerald-700 rounded-full flex items-center justify-center text-white font-bold text-xl" aria-hidden="true">爬</span>
+        <span class="text-xl font-black text-emerald-900 tracking-tighter">爬爬小隊</span>
+      </a>
+      <a href="index.html#completed" class="text-sm font-bold text-stone-600 hover:text-emerald-800 min-h-[44px] flex items-center">歷史紀錄</a>
+    </div>
+  </nav>
+
+  <main id="main-content" class="max-w-7xl mx-auto px-4 py-4">
+    <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 mb-3">
+      <div>
+        <h1 class="text-2xl md:text-3xl font-black">足跡地圖</h1>
+        <p class="text-sm text-stone-600" id="fp-count"></p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap gap-2" id="fp-years" role="group" aria-label="顯示年份"></div>
+        <div class="flex gap-2" role="group" aria-label="地圖範圍">
+          <button type="button" id="fp-view-taipei" class="fp-btn px-3 rounded-lg border border-stone-300 bg-white text-sm font-bold">台北・新北</button>
+          <button type="button" id="fp-view-all" class="fp-btn px-3 rounded-lg border border-stone-300 bg-white text-sm font-bold">看全部</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="footprint-map" class="rounded-2xl border border-stone-300" role="region" aria-label="足跡地圖：山頭旗子與實走軌跡"></div>
+
+    <ul class="flex flex-wrap gap-x-6 gap-y-1 mt-3 text-sm text-stone-700">
+      <li>旗子：登上的山頭（點一下看日期與紀錄）</li>
+      <li>★ 台灣小百岳</li>
+      <li>線：實走 GPS 軌跡，顏色代表年份</li>
+      <li>○ 沒有登頂的路線</li>
+    </ul>
+
+    <section id="fp-untracked" class="mt-8" hidden>
+      <h2 class="text-lg font-black mb-2">沒有 GPS 軌跡的行程</h2>
+      <ul class="text-sm text-stone-700 space-y-1" id="fp-untracked-list"></ul>
+    </section>
+  </main>
+
+  <footer class="text-center py-8 px-4 text-xs text-stone-600">
+    地形資料：<a class="underline" href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles（AWS Open Data，Mapzen）</a>。
+    SRTM and GMTED2010 data courtesy of the U.S. Geological Survey；ETOPO1 U.S. National Oceanic and Atmospheric Administration。
+    縣市界線：內政部資料（taiwan-atlas）。爬爬小隊 PaPaTeam。
+  </footer>
+
+  <script src="assets/footprint-data.js"></script>
+  <script src="assets/footprint-borders.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var DATA = window.PaPaFootprint;
+    var TAIPEI = [[24.94, 121.34], [25.185, 121.65]];
+    // 年份色：依序取用；超過六年就從頭輪。
+    var PALETTE = ['#1f6fb2', '#d9730d', '#c0262d', '#6d3fc0', '#00796b', '#7a5230'];
+
+    var slash = function (d) { return d.replace(/-/g, '/'); };
+    var yearOf = function (d) { return d.slice(0, 4); };
+    var years = DATA.routes.map(function (r) { return yearOf(r.date); })
+      .concat(DATA.untracked.filter(function (u) { return u.flag; }).map(function (u) { return yearOf(u.date); }))
+      .filter(function (y, i, a) { return a.indexOf(y) === i; }).sort();
+    var colorOf = function (y) { return PALETTE[years.indexOf(y) % PALETTE.length]; };
+    var shown = {};
+    years.forEach(function (y) { shown[y] = true; });
+    var routeOf = {};
+    DATA.routes.forEach(function (r) { routeOf[r.page] = r; });
+
+    document.getElementById('fp-count').textContent =
+      years[0] + '–' + years[years.length - 1] + '　' + DATA.routes.length + ' 趟實走軌跡・' + DATA.peaks.length + ' 座山頭';
+
+    var list = document.getElementById('fp-untracked-list');
+    DATA.untracked.forEach(function (u) {
+      var li = document.createElement('li');
+      li.textContent = slash(u.date) + '　' + u.title + (u.flag ? '（地圖上的空心旗）' : '（位置待確認，尚未插旗）');
+      list.appendChild(li);
+    });
+    document.getElementById('fp-untracked').hidden = !DATA.untracked.length;
+
+    var map = L.map('footprint-map', { zoomSnap: 0.25, minZoom: 8, maxZoom: 16, preferCanvas: false });
+    map.attributionControl.setPrefix('Leaflet');
+    L.control.scale({ imperial: false }).addTo(map);
+
+    /* ── 地形底圖 ──
+       直接拿 Terrarium 高程圖磚在瀏覽器裡上色加陰影（示意圖 A「地形踏查」的作法），
+       不必把底圖圖檔放進倉庫。高程 = R*256 + G + B/256 - 32768。 */
+    var RAMP = [[0, [226, 232, 212]], [150, [205, 221, 181]], [500, [178, 199, 150]], [1000, [196, 184, 146]], [2500, [225, 218, 205]]];
+    function tint(h) {
+      if (h <= RAMP[0][0]) return RAMP[0][1];
+      for (var i = 1; i < RAMP.length; i++) {
+        if (h <= RAMP[i][0]) {
+          var a = RAMP[i - 1], b = RAMP[i], t = (h - a[0]) / (b[0] - a[0]);
+          return [a[1][0] + (b[1][0] - a[1][0]) * t, a[1][1] + (b[1][1] - a[1][1]) * t, a[1][2] + (b[1][2] - a[1][2]) * t];
+        }
+      }
+      return RAMP[RAMP.length - 1][1];
+    }
+    function paint(ctx, z) {
+      var img = ctx.getImageData(0, 0, 256, 256), px = img.data, el = new Float32Array(65536), i, x, y;
+      for (i = 0; i < 65536; i++) el[i] = px[i * 4] * 256 + px[i * 4 + 1] + px[i * 4 + 2] / 256 - 32768;
+      var mpp = 156543 * Math.cos(25 * Math.PI / 180) / Math.pow(2, z);
+      var k = 0.75 * (z < 11 ? 2 : 1);
+      var at = function (x, y) { return el[Math.max(0, Math.min(255, y)) * 256 + Math.max(0, Math.min(255, x))]; };
+      for (y = 0; y < 256; y++) {
+        for (x = 0; x < 256; x++) {
+          var h = el[y * 256 + x], c;
+          // 水面：本身與四周都貼近海平面才算，避免盆地裡零星低點變成藍色麻點
+          if (h <= 0.4 && at(x - 3, y) <= 0.4 && at(x + 3, y) <= 0.4 && at(x, y - 3) <= 0.4 && at(x, y + 3) <= 0.4) {
+            c = [176, 208, 222];
+          } else {
+            var x0 = Math.max(0, x - 1), x1 = Math.min(255, x + 1), y0 = Math.max(0, y - 1), y1 = Math.min(255, y + 1);
+            var slope = (at(x1, y) - at(x0, y)) / ((x1 - x0) * mpp) + (at(x, y1) - at(x, y0)) / ((y1 - y0) * mpp);
+            var f = 1 + Math.max(-0.6, Math.min(0.4, slope * k)) * 0.55;
+            var base = tint(h);
+            c = [base[0] * f, base[1] * f, base[2] * f];
+          }
+          i = (y * 256 + x) * 4;
+          px[i] = c[0]; px[i + 1] = c[1]; px[i + 2] = c[2]; px[i + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+    }
+    var Terrain = L.GridLayer.extend({
+      createTile: function (coords, done) {
+        var tile = document.createElement('canvas');
+        tile.width = tile.height = 256;
+        var src = new Image();
+        src.crossOrigin = 'anonymous';
+        src.onload = function () {
+          var ctx = tile.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(src, 0, 0);
+          paint(ctx, coords.z);
+          done(null, tile);
+        };
+        src.onerror = function () { done(new Error('地形圖磚載入失敗'), tile); };
+        src.src = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/' + coords.z + '/' + coords.x + '/' + coords.y + '.png';
+        return tile;
+      }
+    });
+    new Terrain({ maxNativeZoom: 14, attribution: 'Terrain Tiles (AWS Open Data)' }).addTo(map);
+    (window.PaPaBorders || []).forEach(function (line) {
+      L.polyline(line, { color: '#7d8a7f', weight: 1, opacity: 0.6, dashArray: '6 4', interactive: false }).addTo(map);
+    });
+
+    /* ── 彈出卡 ── */
+    function popup(title, lines, visits) {
+      var box = document.createElement('div');
+      box.className = 'fp-popup';
+      var h = document.createElement('strong');
+      h.textContent = title;
+      box.appendChild(h);
+      lines.forEach(function (t) {
+        var d = document.createElement('div');
+        d.textContent = t;
+        box.appendChild(d);
+      });
+      visits.forEach(function (r) {
+        var d = document.createElement('div');
+        var a = document.createElement('a');
+        a.href = r.page + '.html';
+        a.textContent = slash(r.date) + '　' + r.title;
+        d.appendChild(a);
+        box.appendChild(d);
+      });
+      return box;
+    }
+
+    /* ── 旗子 ── */
+    function flagIcon(color, star, hollow) {
+      var svg = '<svg width="18" height="30" viewBox="0 0 18 30" aria-hidden="true">' +
+        '<line x1="3" y1="28" x2="3" y2="8" stroke="#2b2b2b" stroke-width="1.8"' + (hollow ? ' stroke-dasharray="3 2"' : '') + '/>' +
+        '<path d="M3 8 L17 12.5 L3 17 Z" fill="' + (hollow ? '#ffffff' : color) + '" stroke="' + (hollow ? color : '#ffffff') + '" stroke-width="' + (hollow ? 2 : 1) + '"/>' +
+        '<circle cx="3" cy="28" r="2.6" fill="#2b2b2b"/>' +
+        (star ? '<path d="M3 -3 L4.6 1.6 L9.4 1.7 L5.6 4.6 L7 9.2 L3 6.5 L-1 9.2 L0.4 4.6 L-3.4 1.7 L1.4 1.6 Z" fill="#f5b301" stroke="#3b2a00" stroke-width=".8"/>' : '') +
+        '</svg>';
+      return L.divIcon({ className: 'fp-flag', html: svg, iconSize: [18, 30], iconAnchor: [3, 28], popupAnchor: [4, -22], tooltipAnchor: [14, -16] });
+    }
+
+    var labels = [];   // { marker, priority }
+
+    /* 軌跡與路線圓點：一趟一個圖層，跟著年份開關 */
+    var routeLayers = DATA.routes.map(function (r) {
+      var color = colorOf(yearOf(r.date));
+      var group = L.layerGroup().addTo(map);
+      var info = function () { return popup(r.title, [], [r]); };
+      var script = document.createElement('script');
+      script.src = 'assets/tracks/' + r.track + '.js';
+      script.onload = function () {
+        var pts = window.PaPaTracks && window.PaPaTracks[r.track];
+        if (!pts) return;
+        L.polyline(pts, { color: '#ffffff', weight: 6, opacity: 0.85, interactive: false }).addTo(group);
+        L.polyline(pts, { color: color, weight: 3, opacity: 1, interactive: false }).addTo(group);
+        L.polyline(pts, { opacity: 0, weight: 16 }).bindPopup(info).addTo(group);
+      };
+      script.onerror = function () { console.warn('找不到軌跡檔 assets/tracks/' + r.track + '.js'); };
+      document.body.appendChild(script);
+      if (r.mark) {
+        var dot = L.circleMarker([r.mark.lat, r.mark.lng], { radius: 6, color: color, weight: 3, fillColor: '#ffffff', fillOpacity: 1 })
+          .bindPopup(info)
+          .bindTooltip(r.mark.name, { permanent: true, direction: 'right', offset: [8, 0], className: 'fp-label' })
+          .addTo(group);
+        labels.push({ marker: dot, priority: 1 });
+      }
+      return { year: yearOf(r.date), group: group };
+    });
+
+    /* 山頭：去過多次的，取目前有打開的年份裡最近的一次上色 */
+    var peaks = DATA.peaks.map(function (p) {
+      var visits = p.visits.map(function (v) { return { date: v.date, page: v.page, title: routeOf[v.page].title }; });
+      var name = p.name + (visits.length > 1 ? ' ×' + visits.length : '');
+      var info = ['海拔 ' + p.ele.toLocaleString('en-US') + ' m'];
+      if (p.xbaiyue) info.push('⭐ 台灣小百岳' + (p.xbaiyue === true ? '' : ' #' + p.xbaiyue));
+      var marker = L.marker([p.lat, p.lng], { title: p.name, alt: p.name })
+        .bindPopup(function () { return popup(p.name, info, visits); })
+        .bindTooltip(name, { permanent: true, direction: 'right', className: 'fp-label' + (p.xbaiyue ? ' fp-xb' : '') });
+      labels.push({ marker: marker, priority: (p.xbaiyue ? 10000 : 2) + p.ele });
+      return { marker: marker, visits: visits, xbaiyue: !!p.xbaiyue, hollow: false };
+    });
+
+    DATA.untracked.forEach(function (u) {
+      if (!u.flag) return;
+      var marker = L.marker([u.flag.lat, u.flag.lng], { title: u.flag.name, alt: u.flag.name })
+        .bindPopup(function () { return popup(u.flag.name, [slash(u.date) + '　' + u.title, '沒有實走軌跡，位置取自公開資料'], []); })
+        .bindTooltip(u.flag.name, { permanent: true, direction: 'right', className: 'fp-label' });
+      labels.push({ marker: marker, priority: 0 });
+      peaks.push({ marker: marker, visits: [{ date: u.date }], xbaiyue: false, hollow: true });
+    });
+
+    /* 標籤太擠時，重要的（小百岳、較高的）先顯示，其餘放大後才出現 */
+    function declutter() {
+      var taken = [];
+      labels.slice().sort(function (a, b) { return b.priority - a.priority; }).forEach(function (l) {
+        var tip = l.marker.getTooltip(), node = tip && tip.getElement();
+        if (!node) return;
+        node.style.visibility = 'visible';
+        var r = node.getBoundingClientRect();
+        var clash = taken.some(function (o) { return r.left < o.right && r.right > o.left && r.top < o.bottom && r.bottom > o.top; });
+        if (clash) node.style.visibility = 'hidden';
+        else taken.push(r);
+      });
+    }
+    var pending = 0;
+    function later() {
+      cancelAnimationFrame(pending);
+      pending = requestAnimationFrame(declutter);
+    }
+
+    function apply() {
+      routeLayers.forEach(function (r) {
+        if (shown[r.year]) r.group.addTo(map); else map.removeLayer(r.group);
+      });
+      peaks.forEach(function (p) {
+        var on = p.visits.map(function (v) { return yearOf(v.date); }).filter(function (y) { return shown[y]; }).sort();
+        if (!on.length) { map.removeLayer(p.marker); return; }
+        p.marker.setIcon(flagIcon(colorOf(on[on.length - 1]), p.xbaiyue, p.hollow));
+        p.marker.addTo(map);
+      });
+      later();
+    }
+
+    var bar = document.getElementById('fp-years');
+    years.forEach(function (y) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'fp-btn flex items-center gap-2 px-3 rounded-lg border border-stone-300 bg-white text-sm font-bold';
+      b.setAttribute('aria-pressed', 'true');
+      var sw = document.createElement('span');
+      sw.className = 'fp-swatch';
+      sw.style.background = colorOf(y);
+      sw.setAttribute('aria-hidden', 'true');
+      b.appendChild(sw);
+      b.appendChild(document.createTextNode(y));
+      b.addEventListener('click', function () {
+        shown[y] = !shown[y];
+        b.setAttribute('aria-pressed', String(shown[y]));
+        apply();
+      });
+      bar.appendChild(b);
+    });
+
+    var everything = DATA.peaks.map(function (p) { return [p.lat, p.lng]; })
+      .concat(DATA.routes.filter(function (r) { return r.mark; }).map(function (r) { return [r.mark.lat, r.mark.lng]; }))
+      .concat(DATA.untracked.filter(function (u) { return u.flag; }).map(function (u) { return [u.flag.lat, u.flag.lng]; }));
+    document.getElementById('fp-view-taipei').addEventListener('click', function () { map.fitBounds(TAIPEI); });
+    document.getElementById('fp-view-all').addEventListener('click', function () { map.fitBounds(everything, { padding: [30, 30] }); });
+
+    map.on('zoomend moveend', later);
+    map.fitBounds(TAIPEI);
+    apply();
+  })();
+  </script>
+</body>
+</html>

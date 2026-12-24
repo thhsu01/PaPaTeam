@@ -32,7 +32,7 @@ import os
 import glob
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from papa_common import chdir_root, schedule_objects
+from papa_common import chdir_root, schedule_objects, NON_DETAIL
 chdir_root()
 
 
@@ -231,14 +231,14 @@ def main():
     idx = index_entries()
     bad = 0
     for f in sorted(glob.glob('*.html')):
-        if f == 'index.html':
+        if f in NON_DETAIL:
             continue
         name = f[:-5]
         p = check_page(name, idx)
         bad += bool(p)
         tag = '已完成' if name in idx else '候選／計畫'
         print('%-16s %-8s %s' % (name, tag, 'OK' if not p else ' / '.join(p)))
-    n = len(glob.glob('*.html')) - 1
+    n = len([f for f in glob.glob('*.html') if f not in NON_DETAIL])
     print('\n%d 頁，事實不一致 %d 頁' % (n, bad))
     return 1 if bad else 0
 
