@@ -5,7 +5,7 @@
   "branch": "main",
   "site_url": "https://thhsu01.github.io/PaPaTeam/",
   "raw_base": "https://raw.githubusercontent.com/thhsu01/PaPaTeam/main/",
-  "manifest_updated": "2026-11-14",
+  "manifest_updated": "2026-12-24",
   "_how_to_use": "本檔是進入本專案的入口。read_first 依任務讀，不必整套讀：每一項的 when 標了哪種任務要讀——always 每次都讀；route 評估路線；page 建頁、改航點、轉已完成頁；design 改版面、顏色、共用資產；tooling 改工具、文件、檢查器。一件事跨兩類就兩類都讀，拿不準算哪一類就全讀。讀完再依 open_items 確認待辦。檔案是否存在以 integrity.json 為準（自動產生），本檔負責說明各檔案的意義。",
   "integrity": "integrity.json",
   "read_first": [
@@ -50,6 +50,12 @@
       "path": "index.html",
       "title": "主首頁：計畫／候選／歷史三區資料與渲染",
       "short": "主首頁：計畫／候選／歷史三區"
+    },
+    {
+      "path": "footprint.html",
+      "title": "足跡地圖：走過的山頭插旗＋實走軌跡",
+      "purpose": "全隊足跡的互動地圖（2026-12-24 維護者裁定）：地形底圖由 Terrarium 高程圖磚在瀏覽器裡上色，山頭插旗、軌跡依年份上色、年份開關。資料全部來自 assets/footprint-data.js 與 assets/tracks/。不是詳情頁，不受五段落規格",
+      "short": "足跡地圖：山頭插旗＋實走軌跡"
     },
     {
       "path": "nanshijiao.html",
@@ -183,6 +189,21 @@
     }
   ],
   "assets": [
+    {
+      "path": "assets/footprint-data.js",
+      "purpose": "足跡地圖的資料（山頭、各趟軌跡、沒有軌跡的行程）。由 tools/build_footprint.py 從各頁 schedule 與首頁歷史紀錄產生，勿手改；spec_sweep 比對是否過期",
+      "short": "足跡地圖資料（build_footprint.py 產生，勿手改）"
+    },
+    {
+      "path": "assets/footprint-borders.js",
+      "purpose": "足跡地圖的北台灣縣市界虛線。taiwan-atlas 2021.9.20（內政部界線資料）裁切的靜態檔",
+      "short": "足跡地圖的縣市界（靜態）"
+    },
+    {
+      "path": "tools/build_footprint.py",
+      "purpose": "產生 assets/footprint-data.js。哪些航點算山頭（PEAKS）、哪些路線沒有登頂（NO_SUMMIT）、沒有軌跡的行程經確認的座標（UNTRACKED_FLAGS）只寫在這支；走完新行程要加一列並重跑",
+      "short": "產生足跡地圖資料（走完新行程要跑）"
+    },
     {
       "path": "assets/site.css",
       "purpose": "全站共用樣式：skip link、鍵盤焦點、prefers-reduced-motion",

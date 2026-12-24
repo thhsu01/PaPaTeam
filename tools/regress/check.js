@@ -139,7 +139,8 @@ function diff(a, b, p, out) {
   const update = args.includes('--update');
   let names = args.filter(a => !a.startsWith('--'));
   if (!names.length) {
-    names = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && f !== 'index.html').map(f => f.slice(0, -5)).sort();
+    // 排除清單同 papa_common.NON_DETAIL
+    names = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !['index.html', 'footprint.html'].includes(f)).map(f => f.slice(0, -5)).sort();
   }
   const base = fs.existsSync(BASELINE) ? JSON.parse(fs.readFileSync(BASELINE, 'utf8')) : {};
   const browser = await chromium.launch(LAUNCH);

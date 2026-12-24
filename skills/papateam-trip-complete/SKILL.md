@@ -67,6 +67,8 @@ python3 tools/trip_from_gpx.py <GPX> --page <頁名> --date YYYY-MM-DD --waypoin
   `date: "YYYY/MM/DD"`、`isLatest: true` 移到這筆（舊的改 `false`）；`manifest.json` 頁面 `status: completed`
   與 `assets/tracks/` 條目（`purpose` 寫簡化點數、起算點、補估／模擬）；
   文件裡的頁數與小百岳座數由 `spec_sweep` 比對，紅了就改。
+- 足跡地圖（§四）：`tools/build_footprint.py` 的 `PEAKS` 加這趟的山頭（沒登頂放 `NO_SUMMIT`），
+  跑 `python3 tools/build_footprint.py`。
 
 ## 4. 檢查與推分支
 

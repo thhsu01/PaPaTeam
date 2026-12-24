@@ -89,6 +89,12 @@ const data = {
 - **背景**：淺灰色網格（`#fcfdfd`）
 - **玻璃態效果**（Glass Morphism）：模糊背景 + 透明白色卡片
 
+## 足跡地圖 (footprint.html)
+
+全隊足跡的單頁互動地圖，不是詳情頁，不受下面的五段落規格。資料只讀
+`assets/footprint-data.js`（`tools/build_footprint.py` 產生）與 `assets/tracks/`；地形底圖由
+Terrarium 高程圖磚在瀏覽器裡上色，不在倉庫放底圖圖檔。年份色依序取自頁面的 `PALETTE`。
+
 ## 詳情頁正規規格
 
 最早的 10 個詳情頁出自兩套模板世代，結構相同但命名與版面各行其是。本節定義**唯一一份正規規格**：

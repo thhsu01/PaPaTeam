@@ -64,6 +64,7 @@ npx http-server
 ```
 PaPaTeam/
 ├── index.html                   # 主首頁：計畫／候選／歷史三區
+├── footprint.html               # 足跡地圖：山頭插旗＋實走軌跡
 │
 │   已完成（十九頁附實走 GPS 軌跡）
 ├── qixingshan.html              # 七星山主東峰 冷水坑O型（2026-11-08）
@@ -96,6 +97,8 @@ PaPaTeam/
 ├── xinshan.html                 # 五指山古道 × 新山 × 夢湖 O 型
 │
 ├── assets/
+│   ├── footprint-data.js        # 足跡地圖資料（build_footprint.py 產生，勿手改）
+│   ├── footprint-borders.js     # 足跡地圖的縣市界（靜態）
 │   ├── site.css                 # 全站共用樣式：skip link、鍵盤焦點、reduced-motion
 │   ├── site.js                  # 全站共用腳本：天氣代碼對照表（PaPaWeather）
 │   ├── detail.css               # 詳情頁共用樣式：圖表、地圖、航點卡、時間軸
@@ -122,6 +125,7 @@ PaPaTeam/
 │       └── hushan-2024-04-20.js
 │
 ├── tools/
+│   ├── build_footprint.py       # 產生足跡地圖資料（走完新行程要跑）
 │   ├── papa_common.py           # Python 工具共用：根目錄、切航點物件
 │   ├── papa_gpx.py              # GPX 幾何共用：讀檔、距離、DP 簡化、爬升中位數
 │   ├── gpx_cluster.py           # 評估新路線：GPX 分群比較、段距中位數與行前時刻

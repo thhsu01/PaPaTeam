@@ -100,6 +100,9 @@
 - **改狀態時要同步**：首頁 `index.html`（最新一筆已完成標 `isLatest`，首頁卡片標 NEW）、
   `manifest.json` 的 `status`、README 的檔案樹（`manifest_tree.py --write`）、
   各文件寫到的頁數與小百岳座數（`spec_sweep` 會比對）。
+- **轉已完成時要上足跡地圖** 〔擋〕：在 `tools/build_footprint.py` 的 `PEAKS` 加一列這趟登上的山頭
+  （有名字的山、峰、尖、嶺；沒有登頂的路線放 `NO_SUMMIT`），再跑 `python3 tools/build_footprint.py`。
+  沒有軌跡的行程要插空心旗，座標先給維護者確認，再填 `UNTRACKED_FLAGS`（附出處）。
 
 ## 五、頁面規格
 

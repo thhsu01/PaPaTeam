@@ -17,7 +17,7 @@ trip.date（papa_common.page_state），都不另外寫；分組標題的
 import json, re, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from papa_common import chdir_root, page_state
+from papa_common import chdir_root, page_state, NON_DETAIL
 chdir_root()
 
 START, END = '<!-- manifest-tree:start -->', '<!-- manifest-tree:end -->'
@@ -75,7 +75,7 @@ def render():
         mm = re.match(r'assets/tracks/(.+)-(\d{4}-\d{2}-\d{2})\.js$', t)
         if mm:
             date_of[mm.group(1)] = mm.group(2)
-    pages = [p for p in order if p.endswith('.html') and '/' not in p and p != 'index.html']
+    pages = [p for p in order if p.endswith('.html') and '/' not in p and p not in NON_DETAIL]
     done = sorted([p for p in pages if p[:-5] in date_of], key=lambda p: date_of[p[:-5]], reverse=True)
     rest = [p for p in pages if p[:-5] not in date_of]
     plan_of = {p: page_state(p, date_of)[1] for p in rest}
@@ -119,7 +119,8 @@ def render():
                 render_dir(p, prefix + ('    ' if last else '│   '), last)
 
     # 首頁與詳情頁
-    row('', 'index.html', short('index.html'), False)
+    for p in NON_DETAIL:
+        row('', p, short(p), False)
     lines.append('│')
     lines.append('│   已完成（%s頁附實走 GPS 軌跡）' % cn(len(done)))
     for p in done:
@@ -141,7 +142,7 @@ def render():
     # spec_sweep 又只比對「README 等於產生結果」，所以漏了也不會紅。
     covered = [p for g in groups for p in g]
     under = lambda p, dirs: any(p != d and p.startswith(d) for d in dirs if d.endswith('/'))
-    rest = [p for p in order if p not in covered and p not in pages and p != 'index.html' and not under(p, covered)]
+    rest = [p for p in order if p not in covered and p not in pages and p not in NON_DETAIL and not under(p, covered)]
     # 目錄條目底下的檔案交給 render_dir 印，不重複列
     rest = [p for p in rest if not under(p, rest)]
     if rest:
