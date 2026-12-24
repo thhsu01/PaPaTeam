@@ -103,6 +103,15 @@ PaPaTeam/
 │   ├── site.js                  # 全站共用腳本：天氣代碼對照表（PaPaWeather）
 │   ├── detail.css               # 詳情頁共用樣式：圖表、地圖、航點卡、時間軸
 │   ├── detail.js                # 詳情頁共用腳本：Leaflet、Chart.js、天氣、時間軸、共用區塊
+│   ├── img/
+│   │   ├── hero-wide.webp       # 首頁主圖（寬版）
+│   │   ├── hero-tall.webp       # 首頁主圖（直版）
+│   │   ├── junjianyan.webp      # 卡片圖：軍艦岩
+│   │   ├── jinmianshan.webp     # 卡片圖：剪刀石
+│   │   ├── shanying.webp        # 卡片圖：鶯歌石
+│   │   ├── bishan.webp          # 卡片圖：龍船岩
+│   │   ├── qixingshan.webp      # 卡片圖：七星山
+│   │   └── mochashan.webp       # 卡片圖：抹茶山
 │   └── tracks/                  # 已完成行程的實走 GPS 軌跡（簡化後的座標陣列）
 │       ├── qixingshan-2026-11-08.js
 │       ├── datongshan-2026-10-11.js
@@ -125,6 +134,8 @@ PaPaTeam/
 │       └── hushan-2024-04-20.js
 │
 ├── tools/
+│   ├── card_art.js              # 首頁手繪圖的畫法
+│   ├── build_card_art.js        # 產生首頁手繪圖
 │   ├── build_footprint.py       # 產生足跡地圖資料（走完新行程要跑）
 │   ├── papa_common.py           # Python 工具共用：根目錄、切航點物件
 │   ├── papa_gpx.py              # GPX 幾何共用：讀檔、距離、DP 簡化、爬升中位數

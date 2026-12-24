@@ -190,6 +190,56 @@
   ],
   "assets": [
     {
+      "path": "assets/img/hero-wide.webp",
+      "purpose": "首頁主圖（寬版，墨線反白：小隊背影與台北盆地群山）",
+      "short": "首頁主圖（寬版）"
+    },
+    {
+      "path": "assets/img/hero-tall.webp",
+      "purpose": "首頁主圖（窄螢幕直版）",
+      "short": "首頁主圖（直版）"
+    },
+    {
+      "path": "assets/img/junjianyan.webp",
+      "purpose": "首頁卡片手繪圖：軍艦岩",
+      "short": "卡片圖：軍艦岩"
+    },
+    {
+      "path": "assets/img/jinmianshan.webp",
+      "purpose": "首頁卡片手繪圖：剪刀石",
+      "short": "卡片圖：剪刀石"
+    },
+    {
+      "path": "assets/img/shanying.webp",
+      "purpose": "首頁卡片手繪圖：鶯歌石",
+      "short": "卡片圖：鶯歌石"
+    },
+    {
+      "path": "assets/img/bishan.webp",
+      "purpose": "首頁卡片手繪圖：龍船岩",
+      "short": "卡片圖：龍船岩"
+    },
+    {
+      "path": "assets/img/qixingshan.webp",
+      "purpose": "首頁卡片手繪圖：七星山",
+      "short": "卡片圖：七星山"
+    },
+    {
+      "path": "assets/img/mochashan.webp",
+      "purpose": "首頁卡片手繪圖：抹茶山",
+      "short": "卡片圖：抹茶山"
+    },
+    {
+      "path": "tools/card_art.js",
+      "purpose": "首頁手繪圖片的畫法（墨線手札風格，2026-12-24 維護者裁定）：共用筆觸與每張卡片一個場景。依一般認知畫的示意圖，未對照實景",
+      "short": "首頁手繪圖的畫法"
+    },
+    {
+      "path": "tools/build_card_art.js",
+      "purpose": "執行 card_art.js 產生 assets/img/ 的圖片",
+      "short": "產生首頁手繪圖"
+    },
+    {
       "path": "assets/footprint-data.js",
       "purpose": "足跡地圖的資料（山頭、各趟軌跡、沒有軌跡的行程）。由 tools/build_footprint.py 從各頁 schedule 與首頁歷史紀錄產生，勿手改；spec_sweep 比對是否過期",
       "short": "足跡地圖資料（build_footprint.py 產生，勿手改）"
