@@ -2,9 +2,9 @@
   "manifest_version": "D-integrity",
   "repo": "thhsu01/PaPaTeam",
   "branch": "main",
-  "generated": "2026-12-23 22:51",
+  "generated": "2026-12-24 09:11",
   "generated_tz": "UTC+8",
-  "commit": "bbf4d523f0aa3f81ec4db275ca405d0e72c81ff4",
+  "commit": "e7535bcec453ec288d56b1ac311a3c7d3ac5b5cb",
   "file_count": 82,
   "note": "本檔由 GitHub Action 自動產生，請勿手動編輯。sha 為 git blob SHA-1，不含 integrity.json 自身。",
   "files": [
@@ -50,8 +50,8 @@
     },
     {
       "path": "README.md",
-      "size": 13763,
-      "sha": "b74c75102de8eece8cf45ea8974cc4d267229874"
+      "size": 13811,
+      "sha": "94c03ef205eb594f242f1e4c2ef5586331eda789"
     },
     {
       "path": "SNIPPETS.md",
@@ -240,8 +240,8 @@
     },
     {
       "path": "index.html",
-      "size": 28241,
-      "sha": "39c39ec8c52242761c2c9952950993ec77270755"
+      "size": 28286,
+      "sha": "c1e06d81ee82ab722afc9011b53ce90e81e22c74"
     },
     {
       "path": "jiantanshan.html",
@@ -255,8 +255,8 @@
     },
     {
       "path": "junjianyan.html",
-      "size": 30085,
-      "sha": "fa35bce29eb8971eaef3c534192d6efd25c267b4"
+      "size": 30234,
+      "sha": "451bc5b2b70313aaa598943d3d7a99f1b0b3e1fb"
     },
     {
       "path": "laojiujianshan.html",
@@ -270,8 +270,8 @@
     },
     {
       "path": "manifest.json",
-      "size": 42724,
-      "sha": "212cba0bd35eaf2373442d0f8425619d5835d441"
+      "size": 42722,
+      "sha": "7523264bc880bdefcefc21fcbfa8742cb9622c12"
     },
     {
       "path": "meihuashan.html",
@@ -380,8 +380,8 @@
     },
     {
       "path": "tools/regress/baseline.json",
-      "size": 948428,
-      "sha": "82d416c544bb3591c632cc4aa599302d90dc0019"
+      "size": 948442,
+      "sha": "778f1ed87e7e1afc213f41ed28d3e94119f1e07e"
     },
     {
       "path": "tools/regress/check.js",
