@@ -63,6 +63,8 @@ CASES = [
      'spec_sweep', '沒有「zzz」這種格式'),
     ('掃載點',     'hushan.html', 'data-widget="notice"', 'data-widget="notice-x"',
      'spec_sweep', 'detail.js 沒有這個共用區塊'),
+    ('路線插圖',   'hushan.html', '<div data-widget="cover"></div>', '',
+     'spec_sweep', '卻沒有 data-widget="cover"'),
     ('手寫共用區塊', 'hushan.html', '<main id="main-content"',
      '<main id="wp-pos-label"><span id="main-content">',
      'spec_sweep', '是 detail.js 產生的'),

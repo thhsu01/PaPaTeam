@@ -103,6 +103,40 @@ PaPaTeam/
 │   ├── site.js                  # 全站共用腳本：天氣代碼對照表（PaPaWeather）
 │   ├── detail.css               # 詳情頁共用樣式：圖表、地圖、航點卡、時間軸
 │   ├── detail.js                # 詳情頁共用腳本：Leaflet、Chart.js、天氣、時間軸、共用區塊
+│   ├── img/
+│   │   ├── hero-wide.webp       # 首頁主圖（寬版）
+│   │   ├── hero-tall.webp       # 首頁主圖（直版）
+│   │   ├── junjianyan.webp      # 卡片圖：軍艦岩
+│   │   ├── jinmianshan.webp     # 卡片圖：剪刀石
+│   │   ├── shanying.webp        # 卡片圖：鶯歌石
+│   │   ├── bishan.webp          # 卡片圖：龍船岩
+│   │   ├── qixingshan.webp      # 卡片圖：七星山
+│   │   ├── mochashan.webp       # 卡片圖：抹茶山
+│   │   ├── xinshan.webp         # 卡片圖：新山與夢湖
+│   │   ├── leitingfeng.webp     # 卡片圖：黃金一稜
+│   │   ├── yuanshan.webp        # 卡片圖：鳶山彩壁
+│   │   ├── datunshan.webp       # 卡片圖：大屯三峰
+│   │   ├── shiqiulinling.webp   # 卡片圖：獅球嶺砲台
+│   │   ├── datongshan.webp      # 卡片圖：大棟山
+│   │   ├── nanshijiao.webp      # 卡片圖：圓通寺一線天
+│   │   ├── dinghu.webp          # 卡片圖：草山觀瀑吊橋
+│   │   ├── laojiujianshan.webp  # 卡片圖：鷹石尖
+│   │   ├── meihuashan.webp      # 卡片圖：大石展望點
+│   │   ├── huoyianshan.webp     # 卡片圖：火炎山
+│   │   ├── daluntouweishan.webp # 卡片圖：樹之亭
+│   │   ├── eweishan.webp        # 卡片圖：水田鞦韆
+│   │   ├── daqitou.webp         # 卡片圖：坪頂古圳
+│   │   ├── zhongzhengshan.webp  # 卡片圖：中正山觀景台
+│   │   ├── henglingguidao.webp  # 卡片圖：紗帽山
+│   │   ├── liyushan.webp        # 卡片圖：鯉魚山小人國模型
+│   │   ├── caolingguidao.webp   # 卡片圖：草嶺芒花
+│   │   ├── bailusishan.webp     # 卡片圖：大湖公園拱橋
+│   │   ├── wenjianshan.webp     # 卡片圖：文間山望摩天輪
+│   │   ├── jiantanshan.webp     # 卡片圖：老地方觀機平台
+│   │   ├── nangangshan.webp     # 卡片圖：九五峰巨石
+│   │   ├── baoshanxi.webp       # 卡片圖：豹山溪
+│   │   ├── hushan.webp          # 卡片圖：虎山峰望台北 101
+│   │   └── xiangshan.webp       # 卡片圖：象山一線天
 │   └── tracks/                  # 已完成行程的實走 GPS 軌跡（簡化後的座標陣列）
 │       ├── qixingshan-2026-11-08.js
 │       ├── datongshan-2026-10-11.js

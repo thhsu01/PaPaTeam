@@ -96,7 +96,7 @@ DETAIL_JS = open('assets/detail.js', encoding='utf-8').read()
 
 # 由 detail.js 產生的共用區塊。頁面只放 <div data-widget="…"> 掃載點；
 # 這些區塊的 id 與 class 若又出現在頁面原始碼裡，就是有人把它手寫回來了。
-WIDGETS = {'nav', 'notice', 'weather', 'wp-card', 'chart', 'timeline'}
+WIDGETS = {'nav', 'cover', 'notice', 'weather', 'wp-card', 'chart', 'timeline'}
 WIDGET_OWNED = [('id="wp-pos-label"', 'wp-card'), ('id="wp-advice"', 'wp-card'),
                 ('id="elevation-chart"', 'chart'), ('id="timeline-container"', 'timeline'),
                 ('id="trip-past-notice"', 'notice'), ('id="weather-main"', 'weather'),
@@ -298,6 +298,10 @@ def check(f):
     for name in ('nav', 'wp-card', 'chart', 'timeline'):
         if name not in mounts:
             p.append('缺 data-widget="%s" 掃載點' % name)
+    # 路線插圖（首頁卡片同一張）要出現在自己的行程頁上；還沒畫圖的新頁不擋
+    img = 'assets/img/%s.webp' % os.path.splitext(f)[0]
+    if os.path.exists(img) and 'cover' not in mounts:
+        p.append('有 %s 卻沒有 data-widget="cover" 掃載點——行程頁不會顯示路線插圖' % img)
     if re.search(r'\bweather:\s*\{', s) and 'weather' not in mounts:
         p.append('有 weather 設定卻沒有 data-widget="weather" 掃載點——天氣會沒地方顯示')
     for marker, owner in WIDGET_OWNED:
