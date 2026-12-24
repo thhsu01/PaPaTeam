@@ -2,10 +2,10 @@
   "manifest_version": "D-integrity",
   "repo": "thhsu01/PaPaTeam",
   "branch": "main",
-  "generated": "2026-12-24 10:21",
+  "generated": "2026-12-24 11:59",
   "generated_tz": "UTC+8",
-  "commit": "cb8d05246b5e29da15d6240f971e6e29877c8d3f",
-  "file_count": 86,
+  "commit": "8eeb12b3f81e31c8b58afdcad1d1470c567f7971",
+  "file_count": 119,
   "note": "本檔由 GitHub Action 自動產生，請勿手動編輯。sha 為 git blob SHA-1，不含 integrity.json 自身。",
   "files": [
     {
@@ -30,13 +30,13 @@
     },
     {
       "path": "ARCHITECTURE.md",
-      "size": 49147,
-      "sha": "006b466707b6d0fa2dfc75d35d016fd44083bf77"
+      "size": 49717,
+      "sha": "edbc7ee5a03e87e77875dfdb4c1e03223f7537c8"
     },
     {
       "path": "CONTEXT.md",
-      "size": 10704,
-      "sha": "5e230c1fa32654053e74014ad4f36fa1878b81f1"
+      "size": 10743,
+      "sha": "dffb3b0b48395b271c6b9ba5c96bd011b7986905"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -50,8 +50,8 @@
     },
     {
       "path": "README.md",
-      "size": 14175,
-      "sha": "80cd4c2aed1014c5f41836ebd2c4c30c82f358a9"
+      "size": 16549,
+      "sha": "203c9d5ec4a799909e015e8c97a7b8be05820d21"
     },
     {
       "path": "SNIPPETS.md",
@@ -60,13 +60,13 @@
     },
     {
       "path": "assets/detail.css",
-      "size": 9498,
-      "sha": "c889e81334386ef3c4b53e861031ae9658325d5c"
+      "size": 10201,
+      "sha": "eba66d8b497e8e27c102332f5f705aec014f2765"
     },
     {
       "path": "assets/detail.js",
-      "size": 41945,
-      "sha": "960f830cd638eb64d0e7766c0c104c97285839ae"
+      "size": 42586,
+      "sha": "c2c894422b1d94ef777f79c5cf5aa49bffa9bb69"
     },
     {
       "path": "assets/footprint-borders.js",
@@ -77,6 +77,171 @@
       "path": "assets/footprint-data.js",
       "size": 10642,
       "sha": "7b95d7f38f1d4ffc9988724d32edf49969920a58"
+    },
+    {
+      "path": "assets/img/bailusishan.webp",
+      "size": 164004,
+      "sha": "d2d3666123093971cc3147a3853979914e056054"
+    },
+    {
+      "path": "assets/img/baoshanxi.webp",
+      "size": 173674,
+      "sha": "a77d615e6495bf9a6602524674d5f95daa9ca094"
+    },
+    {
+      "path": "assets/img/bishan.webp",
+      "size": 199628,
+      "sha": "0e4c04b98f6a89df4f1ba87b87a732302045f5de"
+    },
+    {
+      "path": "assets/img/caolingguidao.webp",
+      "size": 194028,
+      "sha": "25e6cd45efbbec57915bfeda216152b7462cd219"
+    },
+    {
+      "path": "assets/img/daluntouweishan.webp",
+      "size": 156424,
+      "sha": "87f982abe2140e84bee1d29ac0afa474b2546c3f"
+    },
+    {
+      "path": "assets/img/daqitou.webp",
+      "size": 156442,
+      "sha": "d22662cbd1dfcee6b6078b178986be48e5d091fa"
+    },
+    {
+      "path": "assets/img/datongshan.webp",
+      "size": 150742,
+      "sha": "dc64b464af4b479da28eb3abb085541648162fc8"
+    },
+    {
+      "path": "assets/img/datunshan.webp",
+      "size": 162704,
+      "sha": "c318abfcc0ef152bc0ad677fd001b5e0e164b1dc"
+    },
+    {
+      "path": "assets/img/dinghu.webp",
+      "size": 176650,
+      "sha": "cc0e2abd6050e3f397e23f949b4c3b6dd9ea8c3e"
+    },
+    {
+      "path": "assets/img/eweishan.webp",
+      "size": 177900,
+      "sha": "5546f69b8970ae05a56c18e6fe9ad036cbf1c7ee"
+    },
+    {
+      "path": "assets/img/henglingguidao.webp",
+      "size": 124836,
+      "sha": "6fdd3ce7d0f0919a8a1384d8d5f4afe757b85dde"
+    },
+    {
+      "path": "assets/img/hero-tall.webp",
+      "size": 73790,
+      "sha": "ce78de4cef0e055fe3596f80fa0c4d2552997995"
+    },
+    {
+      "path": "assets/img/hero-wide.webp",
+      "size": 289504,
+      "sha": "0dd1eea27bf1c779bc34d3412631e57d34a8d905"
+    },
+    {
+      "path": "assets/img/huoyianshan.webp",
+      "size": 149610,
+      "sha": "fb884dd4ee79e7e9b8ec613b319b04701a4b42d5"
+    },
+    {
+      "path": "assets/img/hushan.webp",
+      "size": 133492,
+      "sha": "a62465721834c7b0b773ef07a9542d7fb960b4f4"
+    },
+    {
+      "path": "assets/img/jiantanshan.webp",
+      "size": 127666,
+      "sha": "d43bc9fca651ee2419d590683e7a2dae58798dcf"
+    },
+    {
+      "path": "assets/img/jinmianshan.webp",
+      "size": 150730,
+      "sha": "89d262f98610d64ac38d53ecde044ea2e5154fdc"
+    },
+    {
+      "path": "assets/img/junjianyan.webp",
+      "size": 129242,
+      "sha": "60bf5f90b80c198fe2c3b98796d9abf20bba9547"
+    },
+    {
+      "path": "assets/img/laojiujianshan.webp",
+      "size": 138320,
+      "sha": "d57e47f578063941c348e8cd7702051a885f0290"
+    },
+    {
+      "path": "assets/img/leitingfeng.webp",
+      "size": 149602,
+      "sha": "7510f7259e17bdc04e46d50d041cf0af23312db3"
+    },
+    {
+      "path": "assets/img/liyushan.webp",
+      "size": 186138,
+      "sha": "8295500595c05eb2668cfe0daa777cac4648e1a4"
+    },
+    {
+      "path": "assets/img/meihuashan.webp",
+      "size": 167966,
+      "sha": "3daa64a7b349c9385630fcd3a07fd60b712185c7"
+    },
+    {
+      "path": "assets/img/mochashan.webp",
+      "size": 155432,
+      "sha": "c3118494cb624e19a0b6368edae00d53f30194b7"
+    },
+    {
+      "path": "assets/img/nangangshan.webp",
+      "size": 127956,
+      "sha": "fcac263d244fae8923370f8ef2674adcb1f39850"
+    },
+    {
+      "path": "assets/img/nanshijiao.webp",
+      "size": 190884,
+      "sha": "5415b3f7477b66f5458e96ae53d8a0d406b3b5f0"
+    },
+    {
+      "path": "assets/img/qixingshan.webp",
+      "size": 132114,
+      "sha": "a4bab11c14f854f4b251153bf05d99a47bbc420f"
+    },
+    {
+      "path": "assets/img/shanying.webp",
+      "size": 121680,
+      "sha": "57b9c27f94c3f5886cdb87db37f793e7b9542126"
+    },
+    {
+      "path": "assets/img/shiqiulinling.webp",
+      "size": 152742,
+      "sha": "a9a7d9e83688441433048465c744d462f6ff5f37"
+    },
+    {
+      "path": "assets/img/wenjianshan.webp",
+      "size": 184416,
+      "sha": "7f9df62f4b68b9a95dd3ef90790f57cd5bbd5a81"
+    },
+    {
+      "path": "assets/img/xiangshan.webp",
+      "size": 240546,
+      "sha": "2d5c0cd443389aecb0f4d55eb9339861d5a3bf92"
+    },
+    {
+      "path": "assets/img/xinshan.webp",
+      "size": 152142,
+      "sha": "7b967089cda1d9c3db09e4799903732cec446f41"
+    },
+    {
+      "path": "assets/img/yuanshan.webp",
+      "size": 175702,
+      "sha": "fea3cf62ede60863fc082fd99c562a6f014286d1"
+    },
+    {
+      "path": "assets/img/zhongzhengshan.webp",
+      "size": 137250,
+      "sha": "9bca05c68ec1d91cca69fc7115f081236c2880d8"
     },
     {
       "path": "assets/site.css",
@@ -185,38 +350,38 @@
     },
     {
       "path": "bishan.html",
-      "size": 29228,
-      "sha": "b9bce9aaeb6b31b28ffced4b0220b3d1b35fcdf8"
+      "size": 29276,
+      "sha": "e91b0f104111bc7aa3c3d347f2b81ecd17e22840"
     },
     {
       "path": "caolingguidao.html",
-      "size": 24808,
-      "sha": "eea2d0663803770b60c97a1373672bb15cdf47f6"
+      "size": 24848,
+      "sha": "96f7bbd4352defa8fcb1d6ae5ae202d61e86acf3"
     },
     {
       "path": "daluntouweishan.html",
-      "size": 27560,
-      "sha": "3fd83e52486701202f61e5695367551b468cce6a"
+      "size": 27600,
+      "sha": "ce295907c85c78a30527113a85f91e128228eea9"
     },
     {
       "path": "daqitou.html",
-      "size": 25851,
-      "sha": "27de71d13e464a0b12845b3426ce03f4f101d5cd"
+      "size": 25891,
+      "sha": "affff6402f0b49628ab168bb24c065d535893441"
     },
     {
       "path": "datongshan.html",
-      "size": 34628,
-      "sha": "2851d12d1aef720682cd50d491f59ab12f4bad12"
+      "size": 34668,
+      "sha": "5f4a6800dbcf1b5154cfd7ca27930832b7dcbdf2"
     },
     {
       "path": "datunshan.html",
-      "size": 26949,
-      "sha": "ca984013fa5d1ac01e6a2856d2c35bd53f364251"
+      "size": 26989,
+      "sha": "3526cbe10af65092b2492c73149013c01ad723c3"
     },
     {
       "path": "dinghu.html",
-      "size": 20708,
-      "sha": "66317b8cff20f14af5dfab7d2408ea804046e306"
+      "size": 20748,
+      "sha": "3ca1833d1e347a236907c696f927125d55716e2b"
     },
     {
       "path": "docs/PLANNING_RULES.md",
@@ -230,8 +395,8 @@
     },
     {
       "path": "eweishan.html",
-      "size": 25208,
-      "sha": "006a297b12fdea4681e4eb2f40a3c5402f9d1e04"
+      "size": 25248,
+      "sha": "936d675375daa049ceff3063a81b7c8593019fdd"
     },
     {
       "path": "footprint.html",
@@ -240,88 +405,88 @@
     },
     {
       "path": "henglingguidao.html",
-      "size": 26173,
-      "sha": "8dc7720608510ef2a6202a69438b898c1e8b5daa"
+      "size": 26213,
+      "sha": "ac64fc761273301ff06358be837b14de19e35f54"
     },
     {
       "path": "huoyianshan.html",
-      "size": 26245,
-      "sha": "2c207dad8e14f477a82837b7abe690788eddc5ad"
+      "size": 26293,
+      "sha": "d67f3d6ea7dceb4f42c4937195ead9a6f9a86192"
     },
     {
       "path": "hushan.html",
-      "size": 17886,
-      "sha": "0a29aeb00f62e0c9e1cb40b3efa9464374c1bdeb"
+      "size": 17926,
+      "sha": "58b8b02f7d20010ae5a889b4cd4ce6eeabac47f8"
     },
     {
       "path": "index.html",
-      "size": 28499,
-      "sha": "7508b4215145022ad3953fc4fd4cc6be9d4dede6"
+      "size": 26870,
+      "sha": "9ec38c55d63f09360df6eb7b918a32ae514466a9"
     },
     {
       "path": "jiantanshan.html",
-      "size": 20541,
-      "sha": "12ffab44f296ab31e47c79518721f7822dcdccae"
+      "size": 20581,
+      "sha": "5f0d024af962fa7ba1da5bf02f7a57530348ec9d"
     },
     {
       "path": "jinmianshan.html",
-      "size": 22836,
-      "sha": "d7c297ae18874329bbc12964d26b581790913747"
+      "size": 22876,
+      "sha": "c890f846895c5a349bb8725a6ca97bbcce4c052a"
     },
     {
       "path": "junjianyan.html",
-      "size": 30234,
-      "sha": "451bc5b2b70313aaa598943d3d7a99f1b0b3e1fb"
+      "size": 30274,
+      "sha": "779b3b494602095dae289683e7fc6626217fb3c7"
     },
     {
       "path": "laojiujianshan.html",
-      "size": 23127,
-      "sha": "ec2fb2e2bb0993a36401e0bd0de943b3c1147414"
+      "size": 23175,
+      "sha": "22d7682fbcb97548336bc36a3672727cdff4ce8c"
     },
     {
       "path": "leitingfeng.html",
-      "size": 29181,
-      "sha": "5ff004ff0c1bf77c15ccc33b322f278d3a2868d2"
+      "size": 29221,
+      "sha": "4bc4b6193d264a6a16004fffafdfcc43b98e1dce"
     },
     {
       "path": "manifest.json",
-      "size": 44161,
-      "sha": "fadf41a5850e4bab59582d63a434aeb0fe72a252"
+      "size": 49583,
+      "sha": "b5948b6f160d25a562dfcf085dd09f43b43611be"
     },
     {
       "path": "meihuashan.html",
-      "size": 24388,
-      "sha": "b7d47503f451b7fa429041ff9586b0ef9d0dab02"
+      "size": 24436,
+      "sha": "e296628ec6bcdac39b9ed18893c0d6a2190e33ee"
     },
     {
       "path": "mochashan.html",
-      "size": 24441,
-      "sha": "96674d50610f1b5481ff18999f459204dd1bcc72"
+      "size": 24489,
+      "sha": "d31c78b86ca838d8b5752f810998f87ddc2233c0"
     },
     {
       "path": "nangangshan.html",
-      "size": 21541,
-      "sha": "89600574f5da331e67375925f288145cc299dc71"
+      "size": 21581,
+      "sha": "eee842783179fd9a33d113def21417425d9c8939"
     },
     {
       "path": "nanshijiao.html",
-      "size": 34417,
-      "sha": "1c17ef0e307b2b82560e83570b6b08d4890a63b4"
+      "size": 34457,
+      "sha": "39ddfb31a90d80ab949007da3fe847c9b7863bc4"
     },
     {
       "path": "qixingshan.html",
-      "size": 29552,
-      "sha": "ddfdda29b53de49bb792ae26417f59c2ccdfebf1"
+      "size": 29592,
+      "sha": "28e102a524cb34ae79f990be658670d3f52d7459"
     },
     {
       "path": "shanying.html",
-      "size": 33376,
-      "sha": "f29f81083c0acb979826362762e3639d6f80af9d"
+      "size": 33416,
+      "sha": "a5d79cb9fc5264d4a7b6a23f80588ace8211a3d9"
     },
     {
       "path": "shiqiulinling.html",
-      "size": 27489,
-      "sha": "a2d7fe62a3610f2deb4c699b3a4c7808b05c0c2e"
+      "size": 27537,
+      "sha": "ea68dddfe0b16fd454bffb4c9bc5bf1cce52867b"
     },
     {
       "path": "skills/papateam-route-eval/SKILL.md",
@@ -395,13 +560,13 @@
     },
     {
       "path": "tools/redteam.py",
-      "size": 12851,
-      "sha": "f7c780ddfe517fae6e10f07c1f345616272095e3"
+      "size": 12981,
+      "sha": "5e0eb0b34a0b4a38ff9cdf7dcf43ed511133e305"
     },
     {
       "path": "tools/regress/baseline.json",
-      "size": 948442,
-      "sha": "778f1ed87e7e1afc213f41ed28d3e94119f1e07e"
+      "size": 951432,
+      "sha": "90b4a3b1bea1b5d43a196dbfe8d3466394931a6d"
     },
     {
       "path": "tools/regress/check.js",
@@ -415,8 +580,8 @@
     },
     {
       "path": "tools/spec_sweep.py",
-      "size": 52706,
-      "sha": "f9f89064f672fc2612c3afb446295591b256a075"
+      "size": 53046,
+      "sha": "0ec676231b7be322d8497a0c2d16bd65ea29ec51"
     },
     {
       "path": "tools/trip_from_gpx.py",
@@ -425,18 +590,18 @@
     },
     {
       "path": "xinshan.html",
-      "size": 29071,
-      "sha": "6063a3b877ac71f55b9b99f12b6830b1518ab84b"
+      "size": 29111,
+      "sha": "a6b2a0b0ea25f0c510d82ac1a7a4669890229e6e"
     },
     {
       "path": "yuanshan.html",
-      "size": 26502,
-      "sha": "88912264f6723dc99f6505b2b830b4b655b9eeb3"
+      "size": 26542,
+      "sha": "05c9644bdeb0c2c2c06cbfff1b94e7d75aec36a0"
     },
     {
       "path": "zhongzhengshan.html",
-      "size": 22733,
-      "sha": "a55e24f36125beae8aac19161ee512f3b6b31ac9"
+      "size": 22773,
+      "sha": "3bc305a8d7c48382c5b66ca3829c19a1425cde28"
     }
   ]
 }
