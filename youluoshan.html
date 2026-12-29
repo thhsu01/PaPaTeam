@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="油羅山候選行程。自新竹五峰羅山林道的第一登山口上山，經大巨石、炭窯遺址登上油羅山，再下到第二登山口，沿羅山林道走回原點，步行約 6.5 公里。">
+  <title>油羅山 O 型：第一登山口上 → 第二登山口下 — 爬爬小隊</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap');
+    :root {
+      --page-bg: #f8f7f4;
+      --page-fg: #44403c;
+      --chart-max-w: 800px;
+      --chart-h: 320px;
+      --waypoint-transition: all 0.3s ease;
+      --map-h: 420px;
+      --map-radius: 12px;
+      --timeline-left: 20px;
+      --timeline-bg: linear-gradient(to bottom, #5e3b22, #d6b89c);
+
+      /* 本頁主色。用途與對比度規則見 assets/detail.css 的「主色語意層」。
+         要換主色只需改這一段，markup 與腳本都不必動。
+         取杉木樹幹的褐色。括號內是對比度（WCAG 相對亮度公式，2026-12-28 以 python 計算），
+         沒註明底色的都是壓在頁底 #f8f7f4 上。 */
+      --accent-fill:            #7f5539;                    /* 實心底（白字 6.44:1） */
+      --accent-border-deep:     #e2c9b3;                    /* 框線 */
+      --accent:                 #7f5539;                    /* 裝飾：圓點、軌跡、圖表線（6.01:1） */
+      --accent-deep:            #5e3b22;                    /* 深一階（9.23:1） */
+      --accent-soft:            #f3e5d8;                    /* 淡色標籤底（主色字壓在上面 5.22:1） */
+      --accent-strong:          #7f5539;                    /* 淺底上的文字（6.01:1） */
+      --accent-strong-deep:     #5e3b22;                    /* 淡底卡片上的內文（#faf3ec 上 8.99:1） */
+      --accent-strong-deeper:   #432818;                    /* 再深一階（#faf3ec 上 12.28:1） */
+      --accent-tint:            #faf3ec;                    /* 淡底 */
+      --accent-border: color-mix(in srgb, var(--accent) 25%, white);  /* 淡框線 */
+    }
+  </style>
+  <link rel="stylesheet" href="assets/detail.css?v=a5fc6364">
+  <link rel="stylesheet" href="assets/site.css?v=498319ba">
+  <script src="assets/site.js?v=01982b47"></script>
+  <script src="assets/detail.js?v=c9102895"></script>
+</head>
+<body class="text-stone-800 antialiased">
+  <a href="#main-content" class="skip-link">跳至主要內容</a>
+
+  <!-- NAV -->
+  <nav data-widget="nav"></nav>
+
+  <main id="main-content" class="pt-14">
+    <!-- ═══ HERO / OVERVIEW ═══ -->
+    <section id="overview" class="min-h-screen flex flex-col justify-center px-6 py-20 bg-gradient-to-br from-orange-50 via-amber-50 to-stone-100">
+      <div class="max-w-4xl mx-auto w-full">
+        <div class="mb-4">
+          <span class="text-xs font-medium tracking-widest accent-text uppercase accent-soft px-3 py-1 rounded-full">候選行程 · 最快 2027 年 3 月 · 約 6.5 KM O 型</span>
+        </div>
+        <h1 class="text-4xl md:text-6xl font-black text-stone-900 leading-tight mb-4">
+          霧裡的杉木林<br>
+          <span class="accent-text">油羅山 O 型</span>
+        </h1>
+        <p class="text-lg text-stone-600 mb-6 max-w-2xl">從新竹五峰羅山林道的第一登山口上山，穿過巨石區和杉木林，經炭窯遺址登上 1,764 m 的油羅山，再下到第二登山口，沿平緩的林道走回停車的地方。</p>
+        <div data-widget="cover"></div>
+
+        <div class="mb-8 max-w-2xl bg-amber-50 border-l-4 border-amber-400 rounded-xl px-5 py-4 flex items-start gap-3 shadow-sm">
+          <span class="text-2xl mt-0.5">⚠️</span>
+          <div>
+            <div class="font-bold text-amber-800 text-base mb-1">出發前先確認第二登山口已經開放</div>
+            <p class="text-sm text-amber-700 leading-relaxed">林業保育署新竹分署公告，第二登山口到山頂的路段因伐採作業暫停開放，期間是 2026 年 1 月到 2027 年 1 月。日期定下後請再查公告或電洽 03-5224163 分機 231；如果延長，就改從第三登山口下山，全程約 10.7 km，要抓 7 小時。</p>
+          </div>
+        </div>
+
+        <!-- 候選頁的數字都還是估計值，說清楚比含糊帶過好 -->
+        <div class="mb-8 max-w-2xl accent-tint border-l-4 rounded-xl px-5 py-4 flex items-start gap-3 shadow-sm accent-line-bold">
+          <span class="text-2xl mt-0.5">📐</span>
+          <div>
+            <div class="font-bold accent-text-deeper text-base mb-1">里程與時刻都還是估計值</div>
+            <p class="text-sm accent-text-deep leading-relaxed">本隊還沒走過，地圖上的線是航點之間的直線。總里程用健行筆記標示的 6.5 km，各段依 17 條同走法公開 GPX 的比例分配，這些軌跡自己量到的中位數是 6.86 km。時刻以 08:00 出發、每小時 1.5 公里試算，沒有另計休息。17 條軌跡的實際耗時中位數是 4 小時 48 分，最短 3 小時 25 分、最長 6 小時 11 分。</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          <div class="bg-white/80 rounded-2xl p-4 border border-stone-100 shadow-sm">
+            <div class="text-xs text-stone-600 mb-1">集合地點</div>
+            <div class="font-bold text-stone-800">油羅山第一登山口</div>
+            <div class="text-xs text-stone-600 mt-1">沒有大眾運輸，需自行開車</div>
+            <div class="text-xs mt-2 pt-2 border-t border-stone-100 accent-text">🏁 解散<br>同一地點（O 型）</div>
+          </div>
+          <div class="bg-white/80 rounded-2xl p-4 border border-stone-100 shadow-sm">
+            <div class="text-xs text-stone-600 mb-1">集合時間</div>
+            <div class="font-bold text-stone-800">日期未定</div>
+            <div class="text-xs text-stone-600 mt-1">時間軸以 08:00 出發試算</div>
+          </div>
+          <div class="bg-white/80 rounded-2xl p-4 border border-stone-100 shadow-sm" data-widget="weather"></div>
+          <div class="bg-white/80 rounded-2xl p-4 border border-stone-100 shadow-sm flex items-center justify-center">
+            <button onclick="openNavigation()" class="w-full accent-fill hover:opacity-90 text-white font-medium text-sm py-2 px-4 rounded-xl transition-colors" aria-label="在地圖應用中導航至油羅山第一登山口">
+              🗺️ 導航至第一登山口
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div class="text-center">
+            <div class="text-2xl font-black text-stone-900">6.5</div>
+            <div class="text-xs text-stone-600">總里程 km（估）</div>
+          </div>
+          <div class="text-center">
+            <div class="text-2xl font-black text-stone-900">4.3</div>
+            <div class="text-xs text-stone-600">目標耗時 hr（未含休息）</div>
+          </div>
+          <div class="text-center">
+            <div class="text-2xl font-black text-stone-900">~600</div>
+            <div class="text-xs text-stone-600">預計爬升 m</div>
+          </div>
+          <div class="text-center">
+            <div class="text-2xl font-black accent-text">1,764</div>
+            <div class="text-xs text-stone-600">最高海拔 m（油羅山）</div>
+          </div>
+        </div>
+        <p class="text-xs text-stone-600 mt-3 max-w-3xl">油羅山 1,764 m 是健行筆記的公開標高（二等三角點 1555 號）。其餘各點沒有公開標高，取 17 條公開 GPX 在該點 50 m 內的高程中位數，取整到 5 m。爬升取同樣 17 條軌跡的高程移動中位數累加，三種視窗分別得 617、598、545 m，取中間值。</p>
+      </div>
+    </section>
+
+    <!-- ═══ MAP ═══ -->
+    <section id="map-section" class="py-16 px-6 bg-white">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-2xl font-black text-stone-900 mb-2 flex items-center gap-3">
+          <span class="w-2.5 h-8 accent-mark-deep rounded-full"></span>
+          互動路線圖與航點切換
+        </h2>
+        <p class="text-sm text-stone-600 mb-6">點擊地圖標記查看各航點細節。本隊還沒走過，地圖上的線為航點直線連接。航點座標取自健行筆記公開 GPX 裡山友標記的同名路點，再取中位數；每一點離 17 條同走法軌跡的中位距離都在 6 m 內。</p>
+        <div id="map" class="mb-6 shadow-md" role="region" aria-label="互動式登山路線地圖"></div>
+        <div data-widget="wp-card"></div>
+        <div class="mt-4 bg-stone-50 rounded-2xl p-5 border border-stone-100">
+          <div class="text-xs font-medium text-stone-600 mb-3">參考資源</div>
+          <div class="flex flex-col gap-2">
+            <a href="https://hiking.biji.co/index.php?q=trail&act=detail&id=466" target="_blank" class="text-sm accent-text hover:underline">🔗 油羅山步道（健行筆記，官方路線 6.5 km 環狀）</a>
+            <a href="https://news.pchome.com.tw/living/twpowernews/20251208/index-17651962425828847009.html" target="_blank" class="text-sm accent-text hover:underline">🔗 油羅山第二登山口暫停開放（2025-12-08 新聞，引新竹分署公告）</a>
+            <a href="https://news.ltn.com.tw/news/life/breakingnews/4389139" target="_blank" class="text-sm accent-text hover:underline">🔗 羅山林道 2.4K 起車輛管制（自由時報）</a>
+            <a href="https://hiking.biji.co/index.php?q=review&act=info&review_id=46376" target="_blank" class="text-sm text-emerald-700 hover:underline">🔗 第一登山口 O 型縱走紀錄（健行筆記山友分享）</a>
+          </div>
+          <div class="text-xs font-medium text-stone-600 mt-4 mb-3">公開 GPX（健行筆記）</div>
+          <div class="flex flex-col gap-2">
+            <div>
+              <a href="https://hiking.biji.co/index.php?q=trail&act=gpx_detail&id=4724249" target="_blank" class="text-sm text-emerald-700 hover:underline">🛰️ 油羅山</a>
+              <span class="block text-xs text-stone-600">#4724249・7.27 km・2025-07-13・有 18 個具名路點，走法與本頁相同</span>
+            </div>
+            <div>
+              <a href="https://hiking.biji.co/index.php?q=trail&act=gpx_detail&id=4420111" target="_blank" class="text-sm text-emerald-700 hover:underline">🛰️ 油羅山</a>
+              <span class="block text-xs text-stone-600">#4420111・7.05 km・2025-04-14・17 條樣本之一</span>
+            </div>
+            <div>
+              <a href="https://hiking.biji.co/index.php?q=trail&act=gpx_detail&id=5174088" target="_blank" class="text-sm text-emerald-700 hover:underline">🛰️ 油羅山</a>
+              <span class="block text-xs text-stone-600">#5174088・2025-11-23・17 條樣本之一</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ ELEVATION ═══ -->
+    <section id="elevation" class="py-16 px-6 bg-stone-50">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-2xl font-black text-stone-900 mb-6 flex items-center gap-3">
+          <span class="w-2.5 h-8 accent-mark-deep rounded-full"></span>
+          海拔高度剖面圖
+        </h2>
+        <div data-widget="chart"></div>
+        <p class="text-xs text-stone-600 mt-3 text-center">前 2.5 km 一路爬升約 600 m，最陡的是登山口到 0.6K 小平台；登頂後約 1.9 km 下降近 550 m 到第二登山口，最後 2.1 km 是平緩的林道。</p>
+      </div>
+    </section>
+
+    <!-- ═══ SPOTS ═══ -->
+    <section id="spots" class="py-16 px-6 bg-white">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-2xl font-black text-stone-900 mb-6 flex items-center gap-3">
+          <span class="w-2.5 h-8 accent-mark-deep rounded-full"></span>
+          油羅山亮點導覽
+        </h2>
+        <p class="text-sm text-stone-600 mb-6">內容整理自健行筆記的步道頁、山友分享，以及公開 GPX 的路點名稱。</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+            <h3 class="font-bold text-stone-800 mb-2 flex items-center gap-2"><span class="w-2 h-2 bg-stone-600 rounded-full"></span>巨石區</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">從登山口上來約 0.4 km 就是第一塊大巨石，接著穿過一片巨石區。山友把這裡的石縫叫一線天，也有人在路點上標成拍照點。</p>
+          </div>
+          <div class="p-6 rounded-2xl border shadow-sm accent-tint accent-line-deep">
+            <h3 class="font-bold mb-2 flex items-center gap-2 accent-text"><span class="w-2 h-2 accent-mark rounded-full"></span>杉木林與霧</h3>
+            <p class="text-sm accent-text-deep leading-relaxed">步道大半在人工杉木林裡，加上位在雲霧帶，常走在霧中。健行筆記也推薦夏天上來避暑。</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+            <h3 class="font-bold text-stone-800 mb-2 flex items-center gap-2"><span class="w-2 h-2 bg-amber-500 rounded-full"></span>炭窯遺址</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">約 1.2 km 處的舊木炭窯，就在步道邊。再往上會遇到南線岔路，之後沿稜線到山頂。</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+            <h3 class="font-bold text-stone-800 mb-2 flex items-center gap-2"><span class="w-2 h-2 accent-mark rounded-full"></span>油羅山 1,764m</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">二等三角點 1555 號，旁邊另有森林三角點。健行筆記說山頂腹地頗廣但展望不佳，只有一處空隙在晴天能遠眺油霞稜線與大霸群峰。</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+            <h3 class="font-bold text-stone-800 mb-2 flex items-center gap-2"><span class="w-2 h-2 bg-emerald-500 rounded-full"></span>羅山林道</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">回程約 2.1 km 走羅山林道北線，路面平緩，途中有瀑布。林道自 2023-08-14 起在 2.4K 設柵欄，汽機車不能再往內開，步行不受影響。</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+            <h3 class="font-bold text-stone-800 mb-2 flex items-center gap-2"><span class="w-2 h-2 bg-stone-500 rounded-full"></span>花園部落</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">上林道前會經過花園部落。健行筆記記載部落舊名梅后蔓，位在油羅山與比來山之間的谷地。</p>
+          </div>
+        </div>
+
+        <div class="mt-8 accent-tint p-6 rounded-2xl border accent-line-deep">
+          <div class="text-xs font-medium accent-text mb-2">為什麼這樣走</div>
+          <h3 class="text-lg font-bold accent-text-deeper mb-3">三種走法比較</h3>
+          <p class="text-sm accent-text-deep leading-relaxed mb-3"><strong>【本頁：第一登山口上、第二登山口下】</strong><br>健行筆記的標準走法，標示 6.5 km。上山和下山不重複，最後用平緩的林道收尾。</p>
+          <p class="text-sm accent-text-deep leading-relaxed mb-3"><strong>【備案：第一登山口上、第三登山口下】</strong><br>約 10.7 km。下坡比較緩，但要多走約 3 km 林道。第二登山口沒有開放時走這條。</p>
+          <p class="text-sm accent-text-deep leading-relaxed"><strong>【縮短：第一登山口原路往返】</strong><br>約 5.6 km。里程最短，但巨石區的陡坡要原路下來。</p>
+          <h4 class="font-bold accent-text-deep mt-4 mb-2">開車怎麼去</h4>
+          <p class="text-sm accent-text-deep leading-relaxed">國道三號竹林交流道下，經台 68 線、台 3 線到竹東，接縣道 122 號，過五峰大橋後走竹 62 線到花園派出所，再接竹 63 線到羅山林道，過羅山分站後左轉北線，約 2 km 到第一登山口。登山口前約 50 m 有空地可以停車和迴車。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TIMELINE ═══ -->
+    <section id="timeline" class="py-16 px-6 bg-stone-50">
+      <div class="max-w-2xl mx-auto">
+        <h2 class="text-2xl font-black text-stone-900 mb-2 flex items-center gap-3">
+          <span class="w-2.5 h-8 accent-mark-deep rounded-full"></span>
+          預計行程進度（約 4H20M）
+        </h2>
+        <p class="text-sm text-stone-600 mb-8">候選行程，日期未定。以 08:00 自第一登山口出發試算，時刻以每小時 1.5 公里推算（未另計休息），約 12:20 走回原點。加上山頂午餐和休息，要再多留時間。</p>
+        <div data-widget="timeline"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center py-12 border-t border-stone-200">
+    <p class="text-stone-600 text-sm font-medium tracking-wide">© 爬爬小隊候選行程 ｜ 油羅山 O 型 約 6.5 KM ｜ 日期未定</p>
+  </footer>
+
+  <script>
+    // ── 行程數據 ──────────────────────────────────────────────
+    // 候選行程，日期未定（使用者 2026-12-28：最快 2027 年 3 月以後）。2026-12-28 建立，
+    // 依使用者選定的「1 登上、2 登下」走法。
+    //
+    // 封閉：第二登山口至山頂段因伐採暫停開放，公告期間 2026-01 至 2027-01（新竹分署，見參考資源）。
+    //
+    // 座標：使用者沒有給點，取健行筆記「油羅山」公開 GPX 中具名路點的中位數（路點數）：
+    // 第一登山口 21、大巨石 9、小平台 8、炭窯 4、南線岔路 6、三叉路口 7、油羅山 18、
+    // 石壁拉繩 2、1395 峰 4、第二登山口 19、林道瀑布 5。
+    // 對 17 條同走法軌跡的最近點距離中位數都在 4–6 m。
+    //
+    // 樣本：健行筆記約 1,300 條標題含「油羅山」的 GPX 中抽 46 條（路點最多的 20 條，加上
+    // 2024-07 至 2025-12 間 6.4–7.3 km 的 26 條），其中 17 條依序經過本頁全部航點（60 m 內）、
+    // 長度 8 km 以下。軌跡讀自 GPX 詳細頁的地圖與高程圖（當時未登入，沒有下載原檔），
+    // 算法與 tools/papa_gpx.py 相同。
+    //
+    // dist：每條軌跡的累計距離 × 健行筆記標示 6.5 km ÷ 該軌跡第一登山口到第一登山口的累計，
+    // 各航點取 17 條的中位數。原始累計中位數 6.86 km（6.62–7.38）。
+    // time：08:00 出發（試算用，集合時間未定）＋ dist ÷ 每小時 1.5 公里，取整到 5 分鐘，未另計休息。
+    // 對照：17 條軌跡的實際耗時中位數 288 分鐘（205–371）。
+    //
+    // ele：油羅山 1764 是公開標高（健行筆記，二等三角點 1555 號）。其餘取 17 條軌跡在該點 50 m 內的
+    // 高程中位數，再取全部軌跡的中位數，取整到 5 m，所以 loc 不加 (H___m)。
+    // 同一批軌跡在山頂讀到 1762（公開 1764），沒有系統偏差，不做修正。
+    // 1395 峰的名稱是山友路點的寫法，GPS 讀到 1407，查不到公開標高，ele 照 GPS 記 1405。
+    // 油羅山不在健行筆記的台灣小百岳名單上（2026-12-28 查），所以沒有 xbaiyue。
+    const schedule = [
+      { lat: 24.63234, lng: 121.16375, time: "08:00", loc: "油羅山第一登山口", dist: 0.00, ele: 1160, pos: "集合地點",
+        short: "第一登山口",
+        desc: "羅山林道北線約 2.4K 的管制柵欄前，汽機車只能開到這裡。步道從林道旁上山，回程也回到同一點。",
+        advice: "這裡沒有廁所和補給，先在竹東或上坪處理好。有山友遇過假日 08:00 前車位就停滿。" },
+
+      { lat: 24.63216, lng: 121.16666, time: "08:15", loc: "大巨石", dist: 0.36, ele: 1265, pos: "地質奇觀",
+        desc: "步道旁的巨大岩塊，公開 GPX 有九個路點標在這裡。往上約 60 m 還有一片巨石區，要從石縫間穿過。累計 0.36 km。",
+        advice: "巨石前後坡陡，有山友標記拉繩陡上，手套先戴好。從登山口到下一個小平台是全程最陡的一段。" },
+
+      { lat: 24.63144, lng: 121.16839, time: "08:25", loc: "0.6K 小平台", dist: 0.59, ele: 1365, pos: "休息點",
+        desc: "陡上之後的第一塊平坦腹地，在 0.6／4.5 km 標示牌附近。這個點沒有正式地名，名稱是依山友路點的描述取的。累計 0.59 km。",
+        advice: "在這裡喘口氣、調整衣物；之後坡度放緩，到炭窯前仍有幾段短陡坡。" },
+
+      { lat: 24.63019, lng: 121.17290, time: "08:45", loc: "炭窯遺址", dist: 1.18, ele: 1500, pos: "歷史遺跡",
+        desc: "步道邊的舊木炭窯，山友路點也寫作煤窯遺蹟、廢棄舊窰。附近有杉木林間的平坦地。累計 1.18 km。",
+        advice: "看看就好，不要踩上或鑽進窯體。離山頂還有約 1.4 km。" },
+
+      { lat: 24.62940, lng: 121.17722, time: "09:10", loc: "南線岔路", dist: 1.69, ele: 1635, pos: "岔路口",
+        desc: "往羅山林道南線的岔路口。油羅山方向直行續上稜線。累計 1.69 km。",
+        advice: "右邊那條通往南線登山口，不要轉進去；起霧時先對照離線地圖再走。" },
+
+      { lat: 24.63203, lng: 121.18361, time: "09:40", loc: "三叉路口（往第二登山口）", dist: 2.44, ele: 1760, pos: "岔路口",
+        short: "三叉路口",
+        desc: "山頂前的平台，往山頂和往第二登山口在這裡分開。伐採封閉期間，公告的封閉段就從這裡往第二登山口。累計 2.44 km。",
+        advice: "登頂後要回到這裡再下山。現場若還有封閉公告，就不要往第二登山口走。" },
+
+      { lat: 24.63197, lng: 121.18435, time: "09:40", loc: "油羅山 (H1,764m)", dist: 2.54, ele: 1764, pos: "最高點",
+        desc: "全程最高點，有二等三角點 1555 號與森林三角點。山頂腹地寬，但樹林遮住大部分視野，天氣好時只有一處空隙能望見遠山。累計 2.54 km。",
+        advice: "午餐適合在這裡吃，海拔高又常起霧，停下來先加外套。繼續往前是霞山方向，下山要先折回三叉路口。" },
+
+      { lat: 24.63475, lng: 121.18190, time: "10:05", loc: "石壁拉繩段", dist: 3.08, ele: 1625, pos: "拉繩",
+        desc: "下第二登山口途中的石壁，山友標記有拉繩。這個點沒有正式地名，名稱是依山友路點的描述取的。累計 3.08 km。",
+        advice: "面向石壁、一次一人慢慢下，先試拉繩索再施力；雨後石面濕滑，寧可多等。" },
+
+      { lat: 24.63766, lng: 121.17688, time: "10:30", loc: "1395 峰", dist: 3.70, ele: 1405, pos: "山頭",
+        desc: "下山稜線上的小山頭，沒有基石也沒有展望。名稱沿用山友路點，頁面海拔是公開 GPX 的高程中位數，所以和名稱差約 10 m。累計 3.70 km。",
+        advice: "過了這裡，山友另外標了土石陡坡和瘦稜，膝蓋不好的人用登山杖。" },
+
+      { lat: 24.64267, lng: 121.17329, time: "10:55", loc: "油羅山第二登山口", dist: 4.41, ele: 1215, pos: "出山口",
+        short: "第二登山口",
+        desc: "接回羅山林道北線的出口，約在林道 4.7K。伐採作業地點就在這附近，施工後的路況還沒有資料。累計 4.41 km。",
+        advice: "出來左轉走林道回第一登山口，右轉會越走越遠。林道雖然管制，仍可能有作業車輛。" },
+
+      { lat: 24.63579, lng: 121.17342, time: "11:30", loc: "林道瀑布", dist: 5.29, ele: 1205, pos: "景觀亮點",
+        desc: "林道山壁旁的瀑布，五個公開路點標在這裡。離第一登山口還有約 1.2 km。累計 5.29 km。",
+        advice: "山友提醒這段林道有落石，不要貼著山壁走，也不要在瀑布下方久留。" },
+
+      { lat: 24.63234, lng: 121.16375, time: "12:20", loc: "油羅山第一登山口", dist: 6.50, ele: 1160, pos: "終點解散",
+        short: "第一登山口",
+        desc: "回到停車的地方，O 型行程結束。累計 6.50 km。",
+        advice: "山區午後容易起霧，早點開車下山；林道路窄，會車時慢行。" }
+    ];
+
+    // 顏色最終進到 canvas，那裡不解析 CSS 變數，故先取實際值。
+    const ACCENT = PaPaDetail.cssVar('--accent-deep');
+
+    // ── 本頁設定 ──────────────────────────────────────────────
+    // 機制在 assets/detail.js，此處只描述差異。
+    // 拉繩段用全站的警示地形紅（PaPaDetail.WARN），時間軸會脈動提示。
+    const PAL = PaPaDetail.palette({ accent: ACCENT, extra: { "拉繩": PaPaDetail.WARN } });
+
+    PaPaDetail.init({
+      schedule,
+      palette: PAL,          // 地圖標記、海拔圖資料點、時間軸圓點共用
+      nav: [24.63234, 121.16375],
+      weather: { lat: 24.63197, lng: 121.18435,
+                 subText: '油羅山今日參考' },
+
+      map: {
+        setView: [[24.6365, 121.1741], 15],
+        track: { weight: 4, opacity: 0.85 },
+        popup: true
+      },
+
+      // 海拔圖只給領域旋鈕，Chart.js 的設定由 detail.js 組出（見 docs/adr/0001）
+      chart: { elevationFloor: 1000, elevationMax: 1800, lineColor: '--accent-deep' },
+
+      timeline: { emoji: { '集合地點': '🅿️', '終點解散': '🅿️', '拉繩': '🧗' }, hover: 'darken' }
+    });
+  </script>
+</body>
+</html>
