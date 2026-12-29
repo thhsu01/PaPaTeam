@@ -116,7 +116,7 @@ PaPaTeam/
 │   │   ├── xinshan.webp         # 卡片圖：新山與夢湖
 │   │   ├── leitingfeng.webp     # 卡片圖：黃金一稜
 │   │   ├── yuanshan.webp        # 卡片圖：鳶山彩壁
-│   │   ├── youluoshan.webp      # 卡片圖：油羅山杉木林（暫用）
+│   │   ├── youluoshan.webp      # 卡片圖：油羅山杉木林
 │   │   ├── datunshan.webp       # 卡片圖：大屯三峰
 │   │   ├── shiqiulinling.webp   # 卡片圖：獅球嶺砲台
 │   │   ├── datongshan.webp      # 卡片圖：大棟山
